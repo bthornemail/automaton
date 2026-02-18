@@ -1,10 +1,36 @@
-# Metaverse Portal
+# Automaton UI (Metaverse Portal)
 
-2D/3D/AR/VR Collaborative Agentic Universe Portal
+2D/3D/AR/VR Collaborative Agentic Universe Portal, plus authoring dashboards (bundle/world/mesh/avatar/metacodex).
 
 ## Overview
 
 Metaverse Portal provides immersive 3D visualization, AR/VR experiences, and collaborative agentic interactions for the automaton system. This package focuses on metaverse visualization and interaction, separate from canvas editing functionality.
+
+## Dashboards (Spine-Lane Tools)
+
+The UI includes native “dashboard” surfaces (tabs). The HTML files in `light-garden/templates/` are legacy prototypes that were ported into `automaton/ui`; they are kept for reference/regression only (they are not examples, and they are not the source of truth).
+
+- `metaverse-dashboard.html` → **Bundle / Portal** (bundle base selector, receipts, dashboard + narrative viewers)
+- `worldbuilder.html` → **World** (polity/entity composer emitting `world.*` NDJSON)
+- `mesh-builder.html` → **Mesh** (diagram builder emitting `mesh.*` NDJSON + SVG)
+- `avatar-builder.html` → **Avatar** (avatar part composer emitting `avatar.*` NDJSON + SVG)
+- `metacodex.html` → **MetaCodex** (template/schema engine emitting `template.*` NDJSON)
+
+## URL / Route Conventions
+
+Even if you deploy these dashboards on separate domains, keep consistent paths:
+
+- `/portal` → metaverse-dashboard / bundle portal
+- `/world` → worldbuilder
+- `/mesh` → mesh-builder
+- `/avatar` → avatar-builder
+- `/codex` → metacodex
+
+## Bundle Base Convention
+
+The Bundle portal supports a bundle “base” so one host can serve many worlds:
+
+- `/?base=/bundles/fano-garden/`
 
 ## Features
 
@@ -38,6 +64,15 @@ import { MetaversePortal } from 'metaverse-portal';
 function App() {
   return <MetaversePortal />;
 }
+```
+
+## Development
+
+From the `devops` workspace root:
+
+```bash
+npm --prefix automaton/ui install
+npm --prefix automaton/ui run dev
 ```
 
 ## Related Packages
