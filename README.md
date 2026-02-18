@@ -30,6 +30,18 @@ blackboard:
 
 A production-ready computational topology canvas that implements self-referencing Church encoding from 0D point topology to 7D quantum superposition, featuring WebGL visualization, multiplayer collaboration, and AI-driven evolution.
 
+## Dashboards and Prototypes (Source of Truth)
+
+The **source of truth** for the dashboards/tools is the native React app in:
+
+- `ui/`
+
+The standalone HTML dashboards in the *separate* `light-garden` repo (this workspace) under:
+
+- `light-garden/templates/*.html`
+
+are **legacy prototypes** that were **ported from** into native `ui/` tabs. They are kept as reference/regression fixtures and are **not examples** and **not canonical**.
+
 ## 🚀 Quick Start
 
 ### Production Deployment
