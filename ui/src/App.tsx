@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Activity, Eye, MessageSquare, History, Zap, Sparkles, Cog, Brain, User, Shapes } from 'lucide-react';
+import { Activity, Eye, MessageSquare, History, Zap, Sparkles, Cog, Brain, User, Shapes, Globe2 } from 'lucide-react';
 import { AutomatonProvider } from '@/contexts/AutomatonContext';
 import { ErrorBoundary } from '@/components/shared/ErrorBoundary';
 import { ToastContainer } from '@/components/shared/Toast';
@@ -14,6 +14,7 @@ import Configuration from '@/components/Configuration/Configuration';
 import { BundleViewer } from '@/components/Bundle';
 import { AvatarComposer } from '@/components/AvatarComposer';
 import { MeshBuilder } from '@/components/MeshBuilder';
+import { WorldBuilder } from '@/components/WorldBuilder';
 
 const AppContent: React.FC = () => {
   const activeTab = useAutomatonStore((state) => state.activeTab);
@@ -27,6 +28,7 @@ const AppContent: React.FC = () => {
     { id: 'bundle', label: 'Bundle', icon: History },
     { id: 'avatar', label: 'Avatar', icon: User },
     { id: 'mesh', label: 'Mesh', icon: Shapes },
+    { id: 'world', label: 'World', icon: Globe2 },
     { id: 'config', label: 'Config', icon: Cog }
   ];
 
@@ -234,6 +236,20 @@ const AppContent: React.FC = () => {
             className="max-w-7xl mx-auto"
           >
             <MeshBuilder />
+          </motion.div>
+        )}
+
+        {/* World Tab - Polity engine (entity library + world set + links + NDJSON) */}
+        {activeTab === 'world' && (
+          <motion.div
+            id="tabpanel-world"
+            role="tabpanel"
+            aria-labelledby="tab-world"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="max-w-7xl mx-auto"
+          >
+            <WorldBuilder />
           </motion.div>
         )}
 
