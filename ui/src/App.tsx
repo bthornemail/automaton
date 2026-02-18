@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Activity, Eye, MessageSquare, History, Zap, Sparkles, Cog, Brain, User, Shapes, Globe2 } from 'lucide-react';
+import { Activity, Eye, MessageSquare, History, Zap, Sparkles, Cog, Brain, User, Shapes, Globe2, Braces } from 'lucide-react';
 import { AutomatonProvider } from '@/contexts/AutomatonContext';
 import { ErrorBoundary } from '@/components/shared/ErrorBoundary';
 import { ToastContainer } from '@/components/shared/Toast';
@@ -15,6 +15,7 @@ import { BundleViewer } from '@/components/Bundle';
 import { AvatarComposer } from '@/components/AvatarComposer';
 import { MeshBuilder } from '@/components/MeshBuilder';
 import { WorldBuilder } from '@/components/WorldBuilder';
+import { MetaCodex } from '@/components/MetaCodex';
 
 const AppContent: React.FC = () => {
   const activeTab = useAutomatonStore((state) => state.activeTab);
@@ -29,6 +30,7 @@ const AppContent: React.FC = () => {
     { id: 'avatar', label: 'Avatar', icon: User },
     { id: 'mesh', label: 'Mesh', icon: Shapes },
     { id: 'world', label: 'World', icon: Globe2 },
+    { id: 'metacodex', label: 'MetaCodex', icon: Braces },
     { id: 'config', label: 'Config', icon: Cog }
   ];
 
@@ -250,6 +252,20 @@ const AppContent: React.FC = () => {
             className="max-w-7xl mx-auto"
           >
             <WorldBuilder />
+          </motion.div>
+        )}
+
+        {/* MetaCodex Tab - NDJSON template engine (define/compose/instance) */}
+        {activeTab === 'metacodex' && (
+          <motion.div
+            id="tabpanel-metacodex"
+            role="tabpanel"
+            aria-labelledby="tab-metacodex"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="max-w-7xl mx-auto"
+          >
+            <MetaCodex />
           </motion.div>
         )}
 
