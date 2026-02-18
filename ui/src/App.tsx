@@ -11,6 +11,7 @@ import SelfReferenceAnalyzer from '@/components/SelfReferenceAnalyzer/SelfRefere
 import AIPortal from '@/components/AIPortal/AIPortal';
 import MetaverseInterface from '@/components/AdvancedAnimations/MetaverseInterface';
 import Configuration from '@/components/Configuration/Configuration';
+import { BundleViewer } from '@/components/Bundle';
 
 const AppContent: React.FC = () => {
   const activeTab = useAutomatonStore((state) => state.activeTab);
@@ -21,6 +22,7 @@ const AppContent: React.FC = () => {
     { id: 'overview', label: 'Overview', icon: Activity },
     { id: 'analysis', label: 'Self-Reference', icon: Eye },
     { id: 'ai-portal', label: 'AI Portal', icon: Brain },
+    { id: 'bundle', label: 'Bundle', icon: History },
     { id: 'config', label: 'Config', icon: Cog }
   ];
 
@@ -189,6 +191,19 @@ const AppContent: React.FC = () => {
           </motion.div>
         )}
 
+        {/* Bundle Tab - Bundle-local receipts + dashboard + narrative (spine convergence) */}
+        {activeTab === 'bundle' && (
+          <motion.div
+            id="tabpanel-bundle"
+            role="tabpanel"
+            aria-labelledby="tab-bundle"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="max-w-7xl mx-auto"
+          >
+            <BundleViewer />
+          </motion.div>
+        )}
 
         {/* Configuration Tab */}
         {activeTab === 'config' && (
