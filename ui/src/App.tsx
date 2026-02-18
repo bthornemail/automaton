@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Activity, Eye, MessageSquare, History, Zap, Sparkles, Cog, Brain } from 'lucide-react';
+import { Activity, Eye, MessageSquare, History, Zap, Sparkles, Cog, Brain, User, Shapes } from 'lucide-react';
 import { AutomatonProvider } from '@/contexts/AutomatonContext';
 import { ErrorBoundary } from '@/components/shared/ErrorBoundary';
 import { ToastContainer } from '@/components/shared/Toast';
@@ -12,6 +12,8 @@ import AIPortal from '@/components/AIPortal/AIPortal';
 import MetaverseInterface from '@/components/AdvancedAnimations/MetaverseInterface';
 import Configuration from '@/components/Configuration/Configuration';
 import { BundleViewer } from '@/components/Bundle';
+import { AvatarComposer } from '@/components/AvatarComposer';
+import { MeshBuilder } from '@/components/MeshBuilder';
 
 const AppContent: React.FC = () => {
   const activeTab = useAutomatonStore((state) => state.activeTab);
@@ -23,6 +25,8 @@ const AppContent: React.FC = () => {
     { id: 'analysis', label: 'Self-Reference', icon: Eye },
     { id: 'ai-portal', label: 'AI Portal', icon: Brain },
     { id: 'bundle', label: 'Bundle', icon: History },
+    { id: 'avatar', label: 'Avatar', icon: User },
+    { id: 'mesh', label: 'Mesh', icon: Shapes },
     { id: 'config', label: 'Config', icon: Cog }
   ];
 
@@ -202,6 +206,34 @@ const AppContent: React.FC = () => {
             className="max-w-7xl mx-auto"
           >
             <BundleViewer />
+          </motion.div>
+        )}
+
+        {/* Avatar Tab - NDJSON+SVG composer (authoring surface for avatar projection artifacts) */}
+        {activeTab === 'avatar' && (
+          <motion.div
+            id="tabpanel-avatar"
+            role="tabpanel"
+            aria-labelledby="tab-avatar"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="max-w-7xl mx-auto"
+          >
+            <AvatarComposer />
+          </motion.div>
+        )}
+
+        {/* Mesh Tab - Polyhedra diagram builder (NDJSON + SVG composer) */}
+        {activeTab === 'mesh' && (
+          <motion.div
+            id="tabpanel-mesh"
+            role="tabpanel"
+            aria-labelledby="tab-mesh"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="max-w-7xl mx-auto"
+          >
+            <MeshBuilder />
           </motion.div>
         )}
 
