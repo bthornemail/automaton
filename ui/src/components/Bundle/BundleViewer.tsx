@@ -3,6 +3,7 @@ import type { BundleVerify, NarrativeScenePatch, NarrativeTimelineNode } from '@
 import ReceiptPills from './ReceiptPills';
 import DashboardViewer from './DashboardViewer';
 import NarrativeViewer from './NarrativeViewer';
+import { useDomainConfig } from '@/contexts/DomainConfigContext';
 import {
   getBundleBaseFromLocation,
   loadBundleVerify,
@@ -31,6 +32,7 @@ function safeLocalSet(key: string, value: string) {
 }
 
 export default function BundleViewer() {
+  const domainCfg = useDomainConfig();
   const initialBase = React.useMemo(() => {
     const fromQuery = getBundleBaseFromLocation();
     const fromStore = normalizeBundleBase(safeLocalGet(LS_KEY));
@@ -40,6 +42,7 @@ export default function BundleViewer() {
   }, []);
 
   const [base, setBase] = React.useState<string>(initialBase);
+  const [baseTouched, setBaseTouched] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
@@ -74,12 +77,22 @@ export default function BundleViewer() {
     void load(base);
   }, [base, load]);
 
+  // Apply domain-pinned base if user hasn't explicitly chosen a base and there is no ?base= override.
+  React.useEffect(() => {
+    const fromQuery = getBundleBaseFromLocation();
+    if (fromQuery && fromQuery !== './') return;
+    if (baseTouched) return;
+    const fromDomain = normalizeBundleBase(domainCfg?.bundle_base);
+    if (!fromDomain || fromDomain === './') return;
+    setBase(fromDomain);
+  }, [baseTouched, domainCfg?.bundle_base]);
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="text-lg font-semibold text-white">Bundle Loader (Spine-Compatible)</div>
-          <ReceiptPills bundle={bundleVerify} base={base} />
+          <ReceiptPills bundle={bundleVerify} base={base} features={domainCfg?.features ?? null} />
         </div>
 
         <div className="flex flex-col md:flex-row gap-3 items-start md:items-end">
@@ -88,7 +101,10 @@ export default function BundleViewer() {
             <input
               className="w-full px-3 py-2 rounded-md bg-gray-950/30 border border-gray-700 text-gray-100 placeholder:text-gray-500"
               value={base}
-              onChange={(e) => setBase(e.target.value)}
+              onChange={(e) => {
+                setBaseTouched(true);
+                setBase(e.target.value);
+              }}
               placeholder="./ or /audit/results/.../latest/ or https://host/path/"
               spellCheck={false}
             />

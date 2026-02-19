@@ -16,6 +16,8 @@ import { AvatarComposer } from '@/components/AvatarComposer';
 import { MeshBuilder } from '@/components/MeshBuilder';
 import { WorldBuilder } from '@/components/WorldBuilder';
 import { MetaCodex } from '@/components/MetaCodex';
+import { DomainConfigProvider } from '@/contexts/DomainConfigContext';
+import { loadDomainConfig, tabFromPathname, tabFromQuery, type AutomatonDomainConfig, type TabId } from '@/services/domain-config';
 
 const AppContent: React.FC = () => {
   const activeTab = useAutomatonStore((state) => state.activeTab);
@@ -305,6 +307,9 @@ const AppContent: React.FC = () => {
 };
 
 const App: React.FC = () => {
+  const setActiveTab = useAutomatonStore((state) => state.setActiveTab);
+  const [domainCfg, setDomainCfg] = React.useState<AutomatonDomainConfig | null>(null);
+
   // Test connections on mount
   React.useEffect(() => {
     import('./utils/connection-test').then(({ testConnections, logConnectionStatus }) => {
@@ -312,10 +317,31 @@ const App: React.FC = () => {
     });
   }, []);
 
+  // Load domain runtime config (per-host personality) and apply default tab selection.
+  React.useEffect(() => {
+    let mounted = true;
+    (async () => {
+      const cfg = await loadDomainConfig();
+      if (!mounted) return;
+      setDomainCfg(cfg);
+
+      const fromQuery = tabFromQuery(window.location.href);
+      const fromPath = tabFromPathname(window.location.pathname);
+      const fromCfg = (cfg?.default_tab || null) as TabId | null;
+      const next = fromQuery || fromPath || fromCfg;
+      if (next) setActiveTab(next);
+    })();
+    return () => {
+      mounted = false;
+    };
+  }, [setActiveTab]);
+
   return (
     <ErrorBoundary>
       <AutomatonProvider>
-        <AppContent />
+        <DomainConfigProvider config={domainCfg}>
+          <AppContent />
+        </DomainConfigProvider>
       </AutomatonProvider>
     </ErrorBoundary>
   );

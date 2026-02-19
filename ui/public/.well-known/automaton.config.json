@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "domain_role": "DEV",
+  "default_tab": "bundle",
+  "bundle_base": "./",
+  "features": {
+    "show_receipts": true,
+    "enable_key_ops": false,
+    "enable_model_lane": true
+  },
+  "api": {
+    "base_url": ""
+  }
+}
+

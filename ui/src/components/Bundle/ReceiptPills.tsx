@@ -1,5 +1,6 @@
 import type { BundleVerify, LaneVerify } from '@/types/bundle';
 import { bundleUrl } from '@/services/bundle-loader';
+import type { AutomatonFeatures } from '@/services/domain-config';
 
 function laneLabel(id: string) {
   if (id === 'waveform_render') return 'waveform';
@@ -49,9 +50,19 @@ function openLinks(base: string, links: Array<{ label: string; path: string }>) 
   );
 }
 
-export default function ReceiptPills({ bundle, base }: { bundle: BundleVerify | null; base?: string }) {
+export default function ReceiptPills({
+  bundle,
+  base,
+  features,
+}: {
+  bundle: BundleVerify | null;
+  base?: string;
+  features?: AutomatonFeatures | null;
+}) {
   const policy = bundle?.policy ?? {};
   const lanes = bundle?.lanes ?? {};
+  const showReceipts = features?.show_receipts !== false;
+  const enableModel = features?.enable_model_lane !== false;
 
   const items: PillItem[] = [
     {
@@ -120,18 +131,25 @@ export default function ReceiptPills({ bundle, base }: { bundle: BundleVerify | 
     },
   ];
 
-  const hasPolicyRequirements = items.some((it) => it.required);
-  const requiredOk = items
+  const filtered = items.filter((it) => {
+    if (!enableModel && it.id === 'model') return false;
+    return true;
+  });
+
+  const hasPolicyRequirements = filtered.some((it) => it.required);
+  const requiredOk = filtered
     .filter((it) => it.required)
     .every((it) => classifyLane(it.lane, true).kind === 'pass');
   const healthy = bundle ? (hasPolicyRequirements ? requiredOk : !!bundle.pass) : false;
+
+  if (!showReceipts) return null;
 
   return (
     <div className="flex flex-wrap gap-2 items-center">
       <div className="text-xs text-gray-400">bundle:</div>
       <div className="text-xs font-semibold text-gray-100">{bundle ? (healthy ? 'PASS' : 'FAIL') : 'NO BUNDLE'}</div>
       <div className="text-xs text-gray-500">|</div>
-      {items.map((it) => {
+      {filtered.map((it) => {
         const st = classifyLane(it.lane, it.required);
         return (
           <div
