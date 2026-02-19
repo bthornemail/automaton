@@ -120,14 +120,16 @@ export default function ReceiptPills({ bundle, base }: { bundle: BundleVerify | 
     },
   ];
 
+  const hasPolicyRequirements = items.some((it) => it.required);
   const requiredOk = items
     .filter((it) => it.required)
     .every((it) => classifyLane(it.lane, true).kind === 'pass');
+  const healthy = bundle ? (hasPolicyRequirements ? requiredOk : !!bundle.pass) : false;
 
   return (
     <div className="flex flex-wrap gap-2 items-center">
       <div className="text-xs text-gray-400">bundle:</div>
-      <div className="text-xs font-semibold text-gray-100">{bundle ? (requiredOk ? 'PASS' : 'FAIL') : 'NO BUNDLE'}</div>
+      <div className="text-xs font-semibold text-gray-100">{bundle ? (healthy ? 'PASS' : 'FAIL') : 'NO BUNDLE'}</div>
       <div className="text-xs text-gray-500">|</div>
       {items.map((it) => {
         const st = classifyLane(it.lane, it.required);
