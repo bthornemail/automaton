@@ -36,12 +36,20 @@ export interface BundleVerify {
     require_waveform_render?: boolean;
     require_narrative?: boolean;
     require_dashboard?: boolean;
+    require_graph?: boolean;
+    require_scene?: boolean;
+    require_mesh?: boolean;
+    require_model?: boolean;
     [k: string]: unknown;
   };
   lanes?: {
     waveform_render?: LaneVerify;
     narrative?: LaneVerify;
     dashboard?: LaneVerify;
+    graph?: LaneVerify;
+    scene?: LaneVerify;
+    mesh?: LaneVerify;
+    model?: LaneVerify;
     [k: string]: any;
   };
   failures?: string[];
@@ -79,4 +87,3 @@ export interface NarrativeScenePatch {
   layout?: unknown;
   generated_at?: string;
 }
-

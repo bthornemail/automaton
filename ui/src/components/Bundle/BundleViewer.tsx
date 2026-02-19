@@ -79,7 +79,7 @@ export default function BundleViewer() {
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="text-lg font-semibold text-white">Bundle Loader (Spine-Compatible)</div>
-          <ReceiptPills bundle={bundleVerify} />
+          <ReceiptPills bundle={bundleVerify} base={base} />
         </div>
 
         <div className="flex flex-col md:flex-row gap-3 items-start md:items-end">
@@ -121,7 +121,8 @@ export default function BundleViewer() {
         </div>
 
         <div className="text-xs text-gray-500">
-          Files expected at base: `bundle.verify.json`, `world.dashboard.svg`, `narrative.timeline.ndjson`, `narrative.scene.patch.json`.
+          Files expected at base (minimum): `bundle.verify.json`, `world.dashboard.svg`, `narrative.timeline.ndjson`, `narrative.scene.patch.json`.
+          Optional lanes: `world.graph.json`, `world.scene.patch.json`, `world.mesh.ir.json`, `world.model.glb`.
         </div>
 
         {error ? (
@@ -142,4 +143,3 @@ export default function BundleViewer() {
     </div>
   );
 }
-
