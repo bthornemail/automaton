@@ -1,0 +1,13 @@
+@version 1.0
+@schema epistemic-documents-v1
+@dimension 4D
+@branch 01-ontology
+@role "Core Geometric Consciousness Documents"
+
+{"id":"e8-lattice", "type":"geometric-structure", "label":"E8 Lattice Structure", "description":"The E8 lattice contains 240 roots organized in the exceptional Lie algebra structure. This forms the base space for the Merkaba Metatron complex.", "tags":["E8", "geometric", "lattice"], "rumsfeld":{"KK":true, "KU":false, "UK":false, "UU":false}, "geometry":"{4,3,3,3,3,3,3,3}", "icon":"⚛️", "x":100, "y":100}
+{"id":"hopf-fibrations", "type":"topological-bundle", "label":"Hopf Fibrations as Epistemic Bundles", "description":"The three classical Hopf fibrations provide a natural topological framework for Rumsfeld epistemic quadrants. S¹ → S³ → S², S³ → S⁷ → S⁴, and S⁷ → S¹⁵ → S⁸.", "tags":["Hopf", "topology", "epistemic"], "rumsfeld":{"KK":true, "KU":true, "UK":true, "UU":false}, "geometry":"{3,4}", "icon":"🌀", "x":300, "y":100}
+{"id":"merkaba-structure", "type":"geometric-pointer", "label":"Merkaba Lightcone Dynamics", "description":"The Merkaba consists of two counter-rotating tetrahedra forming a pointer system for navigating documents in E8 space.", "tags":["Merkaba", "geometric", "consciousness"], "rumsfeld":{"KK":true, "KU":false, "UK":true, "UU":true}, "geometry":"{3,3}", "icon":"🔺", "x":200, "y":200}
+
+{"edge":"e8-lattice → hopf-fibrations", "label":"base-space", "type":"fibration"}
+{"edge":"hopf-fibrations → merkaba-structure", "label":"navigates", "type":"pointer"}
+

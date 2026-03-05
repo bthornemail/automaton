@@ -1,0 +1,1 @@
+("8.10" ta6le ("9344df04f02d89897bdee6c924834d77142c6d63" . "f26740d8f1589e41ad07100dca459e5bc807859f") #"/home/main/devops/meta-log/racket-core/src/core/algorithms/algorithm2.rkt" (collects #"racket" #"base.rkt") (collects #"racket" #"list.rkt") (collects #"racket" #"match.rkt") (collects #"racket" #"runtime-config.rkt") (collects #"racket" #"set.rkt"))

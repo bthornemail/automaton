@@ -1,0 +1,17 @@
+@version 1.0
+@schema economic-ontology-v1
+@dimension 0D
+@branch 01-ontology
+
+{"id":"category/Home Services", "type":"economic-category", "subcategories":["General Handyman", "Plumbing", "Electrical", "Roofing", "HVAC (Heating & Cooling)", "Home Cleaning", "Deep Cleaning", "Move-in/Move-out Cleaning", "Carpet Cleaning", "Window Cleaning", "Lawn Care", "Landscaping", "Gutter Cleaning", "Fence Installation & Repair", "Deck & Patio Services", "Painting (Interior & Exterior)", "Drywall Installation & Repair", "Flooring Installation & Repair", "Tiling & Grout Work", "Appliance Installation", "Appliance Repair", "Furniture Assembly", "Pest Control", "Junk Removal", "Pressure Washing", "Security System Installation", "Smart Home Setup", "Locksmith Services", "Home Organizing & Decluttering", "Moving & Hauling Services", "Pool Maintenance", "Septic Tank Services"], "bipartite":{"partition":"topology", "bqf":{"coefficients":[1,1,1], "form":"x²+xy+y²", "signature":"pairing"}}}
+
+{"id":"category/Auto & Mechanical Services", "type":"economic-category", "subcategories":["General Auto Repair", "Mobile Mechanic", "Brake Services", "Tire Services", "Battery Replacement", "Jump Start Services", "Lockout Assistance", "Roadside Assistance", "Oil Change", "Engine Diagnostics", "Transmission Services", "Suspension & Alignment", "Car Detailing", "Car Washing", "Auto Glass Repair", "AC & Heating Repair", "Vehicle Inspection", "Fleet Maintenance", "Towing Services", "RV Repair", "Boat Engine Repair", "Small Engine Repair (e.g., mowers, snowblowers)"], "bipartite":{"partition":"topology", "bqf":{"coefficients":[1,1,1], "form":"x²+xy+y²", "signature":"pairing"}}}
+
+{"id":"category/Small Business Services", "type":"economic-category", "subcategories":["IT & Tech Support", "Graphic & Web Design", "Digital Marketing", "Bookkeeping & Accounting", "Legal Services", "Copywriting & Content Creation", "Printing Services", "Business Consulting", "Event Planning", "Photography & Videography", "Virtual Assistant Services", "Translation & Language Services", "Custom Merchandise & Apparel", "Sign Making & Installation", "Commercial Cleaning"], "bipartite":{"partition":"topology", "bqf":{"coefficients":[1,1,1], "form":"x²+xy+y²", "signature":"pairing"}}}
+
+{"id":"category/Transportation & Logistics", "type":"economic-category", "subcategories":["Local Courier Services", "Package Delivery", "Furniture & Large Item Delivery", "Ride Share & Personal Driver", "Airport Transport", "Medical Transport", "Moving & Relocation Services", "Box Truck & Van Services", "Freight & Cargo Transport", "Last-Mile Delivery", "Hot Shot Trucking", "Vehicle Transport", "Storage & Warehousing"], "bipartite":{"partition":"topology", "bqf":{"coefficients":[1,1,1], "form":"x²+xy+y²", "signature":"pairing"}}}
+
+
+
+
+

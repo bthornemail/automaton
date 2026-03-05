@@ -1,0 +1,27 @@
+[
+    {
+        "id": "e8-lattice",
+        "title": "E8 Lattice Structure",
+        "content": "The E8 lattice contains 240 roots organized in the exceptional Lie algebra structure. This forms the base space for the Merkaba Metatron complex.",
+        "tags": ["E8", "geometric", "lattice"],
+        "rumsfeld": { "KK": true, "KU": false, "UK": false, "UU": false },
+        "links": ["hopf-fibrations"]
+    },
+    {
+        "id": "hopf-fibrations",
+        "title": "Hopf Fibrations as Epistemic Bundles",
+        "content": "The three classical Hopf fibrations provide a natural topological framework for Rumsfeld epistemic quadrants. S¹ → S³ → S², S³ → S⁷ → S⁴, and S⁷ → S¹⁵ → S⁸.",
+        "tags": ["Hopf", "topology", "epistemic"],
+        "rumsfeld": { "KK": true, "KU": true, "UK": true, "UU": false },
+        "links": ["e8-lattice", "merkaba-structure"]
+    },
+    {
+        "id": "merkaba-structure",
+        "title": "Merkaba Lightcone Dynamics",
+        "content": "The Merkaba consists of two counter-rotating tetrahedra forming a pointer system for navigating documents in E8 space.",
+        "tags": ["Merkaba", "geometric", "consciousness"],
+        "rumsfeld": { "KK": true, "KU": false, "UK": true, "UU": true },
+        "links": ["hopf-fibrations"]
+    }
+]
+

@@ -1,0 +1,19 @@
+[
+    {
+        "id": "quaternion-forms",
+        "title": "Quaternionic Document Forms",
+        "content": "Each quaternion form consists of 4 documents: w + xi + yj + zk. These form the S³ fiber in the quaternionic Hopf fibration.",
+        "tags": ["quaternion", "sheaf", "S3"],
+        "rumsfeld": { "KK": true, "KU": true, "UK": false, "UU": false },
+        "links": ["hopf-fibrations"]
+    },
+    {
+        "id": "octonion-tries",
+        "title": "Octonion Message Tries",
+        "content": "Octonion message tries consist of 7-8 document components in a non-associative structure. These form the S⁷ fiber in the octonionic Hopf fibration.",
+        "tags": ["octonion", "sheaf", "S7"],
+        "rumsfeld": { "KK": false, "KU": true, "UK": true, "UU": true },
+        "links": ["hopf-fibrations", "quaternion-forms"]
+    }
+]
+

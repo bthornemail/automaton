@@ -1,0 +1,1 @@
+("8.10" ta6le ("d7812a142507ee52c606cc3e2dd2ca2587f92fb0" . "af5760295e3a73122ec4bb3ab85cb1e8899ca58f") (collects #"json" #"main.rkt") (collects #"net" #"http-client.rkt") (collects #"net" #"url.rkt") (collects #"racket" #"base.rkt") (collects #"racket" #"hash.rkt") (collects #"racket" #"runtime-config.rkt"))

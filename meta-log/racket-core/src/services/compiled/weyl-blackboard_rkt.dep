@@ -1,0 +1,1 @@
+("8.10" ta6le ("180e8b1c057f49a6aa0b2abb2aece2d506192f68" . "12019be34ebbf4d12f3459a8e63563e98039d59d") #"/home/main/devops/meta-log/racket-core/src/services/weyl-point-dht.rkt" (collects #"racket" #"base.rkt") (collects #"racket" #"hash.rkt") (collects #"racket" #"list.rkt") (collects #"racket" #"match.rkt") (collects #"racket" #"runtime-config.rkt"))

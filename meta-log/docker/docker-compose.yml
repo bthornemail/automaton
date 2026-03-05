@@ -1,0 +1,80 @@
+services:
+  e8-api:
+    build:
+      context: ../services/e8-api
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - E8_API_HOST=0.0.0.0
+      - E8_API_PORT=8000
+      - E8_GRAPH_PATH=/data/e8-graph.json
+      - E8_MAX_NORM=20
+      - WEYL_ORBIT_MAX_SIZE=100
+      - SHORTEST_PATH_MAX_STEPS=48
+    volumes:
+      - e8-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  substrate-api:
+    build:
+      context: ../services/substrate-api
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      - SUBSTRATE_API_HOST=0.0.0.0
+      - SUBSTRATE_API_PORT=8001
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  mqtt-broker:
+    image: eclipse-mosquitto:2.0
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+    command: mosquitto -c /mosquitto/config/mosquitto.conf
+    restart: unless-stopped
+
+  meta-log:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./automaton-evolutions:/root/automaton-evolutions
+      - ./scheme:/root/scheme
+      - ./r5rs-canvas-engine.scm:/root/r5rs-canvas-engine.scm
+    environment:
+      - META_LOG_AUTOMATA_PATH=/root/automaton-evolutions
+      - META_LOG_BLACKBOARD_PATH=/root/automaton-evolutions/files/blackboard.org
+      - META_LOG_R5RS_ENGINE_PATH=/root/r5rs-canvas-engine.scm
+      - META_LOG_MQTT_BROKER=mqtt://mqtt-broker:1883
+      - META_LOG_FEDERATION_BLACKBOARD=/root/automaton-evolutions/files/blackboard.org
+      - META_LOG_ENABLE_FEDERATION=1
+      - E8_API_URL=http://e8-api:8000
+      - SUBSTRATE_API_URL=http://substrate-api:8001
+    depends_on:
+      - mqtt-broker
+      - e8-api
+      - substrate-api
+    command: sh -c "emacs --daemon --eval '(server-start)' --eval '(meta-log-initialize)' && tail -f /dev/null"
+    restart: unless-stopped
+
+volumes:
+  e8-data:
+

@@ -1,0 +1,9 @@
+node_modules
+.git
+.env
+*.log
+.DS_Store
+README.md
+PUBLICATION.md
+QUICK-START.md
+

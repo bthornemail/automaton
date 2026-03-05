@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum - Execution Pattern Discussion | Meta-Log</title>
+    <link rel="stylesheet" href="../css/merkaba-theme.css">
+    <link rel="stylesheet" href="../css/asabiyyah-governance.css">
+    <style>
+        .forum-interface {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .forum-header {
+            margin-bottom: 20px;
+        }
+        .forum-stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+        .forum-stats span {
+            font-weight: bold;
+        }
+        .forum-thread {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .thread-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .thread-header h4 {
+            flex: 1;
+            margin: 0;
+        }
+        .thread-pattern {
+            background: #e8f4f8;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .thread-content {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .thread-meta {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 15px;
+        }
+        .consensus-info {
+            background: #f0f8ff;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        .consensus-met {
+            color: green;
+            font-weight: bold;
+        }
+        .consensus-pending {
+            color: orange;
+        }
+        .vote-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .vote-buttons .btn {
+            flex: 1;
+            min-width: 120px;
+        }
+        .vote-counts {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .vote-count {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            background: #f0f0f0;
+        }
+        .vote-count.tetrahedron { background: #ff6b6b; color: white; }
+        .vote-count.cube { background: #4ecdc4; color: white; }
+        .vote-count.octahedron { background: #45b7d1; color: white; }
+        .vote-count.dodecahedron { background: #f9ca24; color: white; }
+        .vote-count.icosahedron { background: #6c5ce7; color: white; }
+        .thread-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        .reply-item {
+            background: #f9f9f9;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        .reply-meta {
+            font-size: 12px;
+            color: #999;
+        }
+        .thread-actions {
+            margin-top: 15px;
+        }
+        .empty-forum {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="../index.html">Meta-Log</a>
+            </div>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Collaboration</a></li>
+                <li><a href="forum.html">Forum</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Collaboration Forum</h1>
+            <p class="subtitle">Discuss and validate pure function patterns in the HD computation trie with geometric consensus voting</p>
+        </section>
+
+        <section id="forum-container">
+            <!-- Forum will be rendered here -->
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Meta-Log Substrate System</p>
+    </footer>
+
+    <script src="../js/collaboration-forum.js"></script>
+    <script>
+        let collaborationForum;
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            collaborationForum = new CollaborationForum();
+            
+            // Load execution patterns and create threads
+            loadPatternThreads();
+            
+            // Render forum
+            collaborationForum.renderForum(document.getElementById('forum-container'));
+            
+            // Make available globally
+            window.collaborationForum = collaborationForum;
+        });
+        
+        async function loadPatternThreads() {
+            try {
+                // Try to load patterns from localStorage
+                const stored = localStorage.getItem('execution-patterns');
+                if (stored) {
+                    const patterns = JSON.parse(stored);
+                    patterns.forEach(pattern => {
+                        // Check if thread already exists
+                        if (!collaborationForum.patternThreads.has(pattern.patternId)) {
+                            collaborationForum.createPatternThread(pattern);
+                        }
+                    });
+                }
+            } catch (e) {
+                console.warn('Could not load pattern threads:', e);
+            }
+        }
+    </script>
+</body>
+</html>
+

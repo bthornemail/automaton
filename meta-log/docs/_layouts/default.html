@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+    <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+
+    <!-- SEO -->
+    {% seo %}
+
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/merkaba-theme.css">
+
+    <!-- Additional CSS -->
+    {% if page.extra_css %}
+        {% for css in page.extra_css %}
+        <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/{{ css }}.css">
+        {% endfor %}
+    {% endif %}
+
+    <!-- GitHub Pages theme fallback -->
+    <style>
+        .page-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-content h1, .page-content h2, .page-content h3 {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--merkaba-gold);
+        }
+
+        .page-content p {
+            margin-bottom: 1rem;
+        }
+
+        .page-content pre {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            border-left: 3px solid var(--merkaba-accent);
+        }
+
+        .page-content code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .page-content a {
+            color: var(--merkaba-accent);
+            text-decoration: none;
+        }
+
+        .page-content a:hover {
+            text-decoration: underline;
+        }
+
+        .page-content ul, .page-content ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    {% include header.html %}
+
+    <main class="page-content">
+        {{ content }}
+    </main>
+
+    {% include footer.html %}
+
+    <!-- Base JavaScript -->
+    <script src="{{ site.baseurl }}/assets/js/canvasl-parser.js"></script>
+
+    {% if page.extra_js %}
+        {% for js in page.extra_js %}
+        <script src="{{ site.baseurl }}/assets/js/{{ js }}.js"></script>
+        {% endfor %}
+    {% endif %}
+</body>
+</html>

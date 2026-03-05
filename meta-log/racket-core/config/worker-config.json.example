@@ -1,0 +1,24 @@
+{
+  "node_id": "worker-1",
+  "coordinator": {
+    "address": "",
+    "udp_port": 9800,
+    "tcp_port": 8800
+  },
+  "resources": {
+    "max_orbit_size": 1000000,
+    "checkpoint_interval": 100000
+  },
+  "canonicalization": {
+    "enabled": true,
+    "seed_range_size": 1000,
+    "checkpoint_interval": 50000
+  },
+  "discovery": {
+    "use_udp": true,
+    "use_ipv6": true,
+    "use_ble": false,
+    "use_websocket": false
+  }
+}
+

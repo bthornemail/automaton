@@ -1,0 +1,633 @@
+/* Membership Categories - Category-Based Access Points */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.category-card {
+    background: rgba(30, 58, 138, 0.2);
+    border: 2px solid var(--merkaba-gold);
+    border-radius: 10px;
+    padding: 2rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.category-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--merkaba-gold), var(--merkaba-accent));
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+}
+
+.category-card h3 {
+    color: var(--merkaba-gold);
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.category-card .subcategory-count {
+    color: var(--merkaba-silver);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.category-access-points {
+    margin: 1.5rem 0;
+}
+
+.category-access-points h4 {
+    color: var(--merkaba-gold);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.access-point {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem;
+    margin: 0.5rem 0;
+    background: rgba(0, 0, 0, 0.3);
+    border-left: 3px solid var(--merkaba-gold);
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+
+.access-point:hover {
+    background: rgba(212, 175, 55, 0.2);
+    transform: translateX(5px);
+}
+
+.access-point .point-name {
+    flex: 1;
+    color: var(--merkaba-light);
+    font-size: 0.9rem;
+}
+
+.access-point .tier-badge {
+    padding: 0.25rem 0.75rem;
+    background: rgba(212, 175, 55, 0.2);
+    border: 1px solid var(--merkaba-gold);
+    border-radius: 15px;
+    font-size: 0.75rem;
+    color: var(--merkaba-gold);
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.hopf-pattern-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+    padding: 0.75rem;
+    background: rgba(106, 13, 173, 0.2);
+    border: 1px solid var(--merkaba-purple);
+    border-radius: 5px;
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+}
+
+.hopf-pattern-indicator .pattern {
+    font-family: 'Courier New', monospace;
+    color: var(--merkaba-accent);
+    font-weight: bold;
+}
+
+.forum-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.forum-feature {
+    padding: 2rem;
+    background: rgba(30, 58, 138, 0.2);
+    border: 1px solid var(--merkaba-gold);
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.forum-feature:hover {
+    transform: translateY(-3px);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.forum-feature h3 {
+    color: var(--merkaba-gold);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.forum-feature p {
+    color: var(--merkaba-silver);
+    line-height: 1.6;
+}
+
+.validation-levels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.validation-level {
+    padding: 2rem;
+    background: rgba(30, 58, 138, 0.2);
+    border: 2px solid var(--merkaba-gold);
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.validation-level:hover {
+    transform: translateY(-3px);
+}
+
+.validation-level h3 {
+    color: var(--merkaba-gold);
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.validation-level p {
+    color: var(--merkaba-silver);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.validation-level .level-examples {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+}
+
+.validation-level .level-examples li {
+    padding: 0.75rem;
+    margin: 0.5rem 0;
+    background: rgba(0, 0, 0, 0.3);
+    border-left: 3px solid var(--merkaba-accent);
+    border-radius: 3px;
+    color: var(--merkaba-light);
+    transition: all 0.3s;
+}
+
+.validation-level .level-examples li:hover {
+    background: rgba(0, 212, 255, 0.2);
+    transform: translateX(5px);
+}
+
+.why-join {
+    margin: 4rem 0;
+    padding: 2rem;
+    background: rgba(106, 13, 173, 0.1);
+    border-radius: 10px;
+}
+
+.why-join h2 {
+    color: var(--merkaba-gold);
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 2rem;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.benefit-card {
+    padding: 2rem;
+    background: rgba(30, 58, 138, 0.2);
+    border: 1px solid var(--merkaba-gold);
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+}
+
+.benefit-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.benefit-card h3 {
+    color: var(--merkaba-gold);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.benefit-card p {
+    color: var(--merkaba-silver);
+    line-height: 1.6;
+}
+
+.section-description {
+    text-align: center;
+    color: var(--merkaba-silver);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-description {
+    max-width: 800px;
+    margin: 2rem auto;
+    color: var(--merkaba-silver);
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.join-cta {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: rgba(212, 175, 55, 0.1);
+    border: 2px solid var(--merkaba-gold);
+    border-radius: 10px;
+    margin: 4rem 0;
+}
+
+.join-cta h2 {
+    color: var(--merkaba-gold);
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+.join-cta p {
+    color: var(--merkaba-silver);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.btn-large {
+    padding: 1.5rem 3rem;
+    font-size: 1.2rem;
+}
+
+.forum-interface {
+    margin: 2rem 0;
+    padding: 2rem;
+    background: rgba(30, 58, 138, 0.2);
+    border: 1px solid var(--merkaba-gold);
+    border-radius: 10px;
+}
+
+.forum-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--merkaba-gold);
+}
+
+.forum-header h3 {
+    color: var(--merkaba-gold);
+    margin: 0;
+}
+
+.forum-threads {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.forum-thread {
+    padding: 1.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-left: 4px solid var(--merkaba-gold);
+    border-radius: 5px;
+}
+
+.forum-thread h4 {
+    color: var(--merkaba-gold);
+    margin-bottom: 0.5rem;
+}
+
+.forum-thread p {
+    color: var(--merkaba-light);
+    margin: 1rem 0;
+}
+
+.thread-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: var(--merkaba-silver);
+    margin-top: 1rem;
+}
+
+.thread-section {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.thread-section h5 {
+    color: var(--merkaba-accent);
+    margin-bottom: 1rem;
+}
+
+.example-item,
+.usecase-item {
+    padding: 1rem;
+    margin: 0.5rem 0;
+    background: rgba(30, 58, 138, 0.2);
+    border-left: 3px solid var(--merkaba-accent);
+    border-radius: 3px;
+}
+
+.example-item strong,
+.usecase-item strong {
+    color: var(--merkaba-gold);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.usecase-level {
+    margin: 1rem 0;
+    padding: 1rem;
+    background: rgba(106, 13, 173, 0.2);
+    border-radius: 5px;
+}
+
+.usecase-level strong {
+    color: var(--merkaba-purple);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.category-detail {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.sheaf-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    margin: 3rem 0;
+}
+
+.sheaf-section {
+    padding: 2rem;
+    background: rgba(30, 58, 138, 0.2);
+    border: 2px solid var(--merkaba-gold);
+    border-radius: 10px;
+}
+
+.sheaf-section h2 {
+    color: var(--merkaba-gold);
+    margin-bottom: 1rem;
+}
+
+.sheaf-section .tier-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: rgba(212, 175, 55, 0.2);
+    border: 1px solid var(--merkaba-gold);
+    border-radius: 15px;
+    color: var(--merkaba-gold);
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.document-list {
+    margin: 1.5rem 0;
+}
+
+.document-list h3 {
+    color: var(--merkaba-accent);
+    margin: 1rem 0 0.5rem 0;
+}
+
+.document-list ul {
+    list-style: none;
+    padding: 0;
+}
+
+.document-list li {
+    padding: 0.75rem;
+    margin: 0.5rem 0;
+    background: rgba(0, 0, 0, 0.3);
+    border-left: 3px solid var(--merkaba-gold);
+    border-radius: 3px;
+}
+
+.document-list a {
+    color: var(--merkaba-light);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.document-list a:hover {
+    color: var(--merkaba-gold);
+}
+
+.usecase-levels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.forum-stats {
+    display: flex;
+    gap: 2rem;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+    flex-wrap: wrap;
+}
+
+.forum-stats span {
+    color: var(--merkaba-silver);
+    font-size: 0.9rem;
+}
+
+.new-thread-form {
+    margin-top: 2rem;
+    padding: 2rem;
+    background: rgba(30, 58, 138, 0.2);
+    border: 1px solid var(--merkaba-gold);
+    border-radius: 10px;
+}
+
+.new-thread-form h4 {
+    color: var(--merkaba-gold);
+    margin-bottom: 1rem;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+    width: 100%;
+    padding: 0.75rem;
+    margin: 0.5rem 0;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--merkaba-gold);
+    border-radius: 5px;
+    color: var(--merkaba-light);
+    font-family: inherit;
+}
+
+.form-textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.thread-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.empty-forum {
+    text-align: center;
+    padding: 3rem;
+    color: var(--merkaba-silver);
+}
+
+.empty-forum p {
+    margin: 1rem 0;
+    font-size: 1.1rem;
+}
+
+.reply-item {
+    padding: 1rem;
+    margin: 0.5rem 0;
+    background: rgba(30, 58, 138, 0.2);
+    border-left: 3px solid var(--merkaba-accent);
+    border-radius: 3px;
+}
+
+.reply-meta {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--merkaba-silver);
+}
+
+.thread-category {
+    padding: 0.25rem 0.75rem;
+    background: rgba(106, 13, 173, 0.2);
+    border: 1px solid var(--merkaba-purple);
+    border-radius: 15px;
+    font-size: 0.8rem;
+    color: var(--merkaba-purple);
+}
+
+.thread-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.impact {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background: rgba(0, 212, 255, 0.1);
+    border-left: 2px solid var(--merkaba-accent);
+    border-radius: 3px;
+    font-size: 0.9rem;
+}
+
+.checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--merkaba-light);
+    cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    cursor: pointer;
+}
+
+.tier-display {
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    background: rgba(212, 175, 55, 0.2);
+    border: 2px solid var(--merkaba-gold);
+    border-radius: 10px;
+    text-align: center;
+    font-size: 1.5rem;
+    color: var(--merkaba-gold);
+    font-weight: bold;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .validation-levels {
+        grid-template-columns: 1fr;
+    }
+    
+    .forum-features {
+        grid-template-columns: 1fr;
+    }
+    
+    .usecase-levels {
+        grid-template-columns: 1fr;
+    }
+    
+    .thread-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+

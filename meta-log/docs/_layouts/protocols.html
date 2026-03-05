@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+    <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+
+    <!-- SEO -->
+    {% seo %}
+
+    <!-- Merkaba Theme CSS -->
+    <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/merkaba-theme.css">
+    <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/hopf-fibrations.css">
+
+    <!-- Additional CSS based on page type -->
+    {% if page.extra_css %}
+        {% for css in page.extra_css %}
+        <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/{{ css }}.css">
+        {% endfor %}
+    {% endif %}
+</head>
+<body>
+    {% include header.html %}
+
+    <main>
+        {{ content }}
+    </main>
+
+    {% include footer.html %}
+
+    <!-- JavaScript -->
+    <script src="{{ site.baseurl }}/assets/js/canvasl-parser.js"></script>
+    <script src="{{ site.baseurl }}/assets/js/knowledge-graph.js"></script>
+
+    {% if page.extra_js %}
+        {% for js in page.extra_js %}
+        <script src="{{ site.baseurl }}/assets/js/{{ js }}.js"></script>
+        {% endfor %}
+    {% endif %}
+
+    {% if page.scripts %}
+    <script>
+        {{ page.scripts }}
+    </script>
+    {% endif %}
+</body>
+</html>

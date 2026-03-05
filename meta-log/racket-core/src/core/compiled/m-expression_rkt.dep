@@ -1,0 +1,1 @@
+("8.10" ta6le ("a94d07ab009f9f2d1c30929a809e4689b2122aee" . "43fecb7086b12a3852259a4af0b88624ca731f9a") (collects #"racket" #"base.rkt") (collects #"racket" #"match.rkt") (collects #"racket" #"runtime-config.rkt") (collects #"racket" #"string.rkt") (indirect collects #"racket" #"match" #"gen-match.rkt") (indirect collects #"racket" #"match" #"parse.rkt"))

@@ -1,0 +1,201 @@
+/* Hopf Fibration Visualization Styles */
+
+.hopf-diagram {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    margin: 2rem 0;
+}
+
+.fiber-bundle {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 2rem;
+    background: rgba(30, 58, 138, 0.1);
+    border-radius: 10px;
+    margin: 1rem 0;
+}
+
+.fiber {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px solid var(--merkaba-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.fiber::before {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 1px solid var(--merkaba-accent);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.5; }
+}
+
+.arrow {
+    font-size: 2rem;
+    color: var(--merkaba-gold);
+    margin: 0 1rem;
+}
+
+.total-space {
+    width: 120px;
+    height: 120px;
+    border: 3px solid var(--merkaba-purple);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(106, 13, 173, 0.2);
+    position: relative;
+}
+
+.total-space::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border: 1px solid var(--merkaba-accent);
+    border-radius: 10px;
+    animation: rotate-border 3s linear infinite;
+}
+
+@keyframes rotate-border {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.base-space {
+    width: 100px;
+    height: 100px;
+    border: 2px solid var(--merkaba-silver);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(192, 192, 192, 0.1);
+}
+
+.sheaf-structure {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.sheaf-card {
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--merkaba-gold);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.sheaf-card h3 {
+    color: var(--merkaba-gold);
+    margin-bottom: 1rem;
+}
+
+.sheaf-card .dimension {
+    font-size: 1.2rem;
+    color: var(--merkaba-accent);
+    font-weight: bold;
+}
+
+.document-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+}
+
+.document-list li {
+    padding: 0.5rem;
+    margin: 0.25rem 0;
+    background: rgba(30, 58, 138, 0.2);
+    border-left: 3px solid var(--merkaba-gold);
+    border-radius: 3px;
+}
+
+.parallel-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+    color: var(--merkaba-accent);
+}
+
+.parallel-indicator::before {
+    content: '⚡';
+    font-size: 1.5rem;
+}
+
+/* Quaternionic specific */
+.quaternion-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.quaternion-component {
+    padding: 1rem;
+    background: rgba(106, 13, 173, 0.2);
+    border: 1px solid var(--merkaba-purple);
+    border-radius: 5px;
+    text-align: center;
+}
+
+/* Octonionic specific */
+.octonion-trie {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.octonion-node {
+    padding: 0.75rem;
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid var(--merkaba-accent);
+    border-radius: 3px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* Complex sheaf */
+.complex-chain {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.dual-pair {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--merkaba-gold);
+    border-radius: 8px;
+}
+
+.pair-element {
+    flex: 1;
+    padding: 1rem;
+    background: rgba(30, 58, 138, 0.2);
+    border-radius: 5px;
+    text-align: center;
+}
+

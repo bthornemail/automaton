@@ -1,0 +1,12 @@
+@version 1.0
+@schema research-papers-v1
+@dimension 4D
+@branch 01-ontology
+@role "Research Papers and Academic Documents"
+
+{"id":"quaternion-forms", "type":"research-paper", "title":"Quaternionic Document Forms", "content":"Each quaternion form consists of 4 documents: w + xi + yj + zk. These form the S³ fiber in the quaternionic Hopf fibration.", "tags":["quaternion", "sheaf", "S3"], "rumsfeld":{"KK":true, "KU":true, "UK":false, "UU":false}, "icon":"📐", "x":100, "y":100}
+
+{"id":"octonion-tries", "type":"research-paper", "title":"Octonion Message Tries", "content":"Octonion message tries consist of 7-8 document components in a non-associative structure. These form the S⁷ fiber in the octonionic Hopf fibration.", "tags":["octonion", "sheaf", "S7"], "rumsfeld":{"KK":false, "KU":true, "UK":true, "UU":true}, "icon":"🔷", "x":300, "y":100}
+
+{"edge":"quaternion-forms → octonion-tries", "label":"extends", "type":"hierarchical"}
+

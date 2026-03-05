@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Execution Patterns - Known Execution Blocks | Meta-Log</title>
+    <link rel="stylesheet" href="../css/merkaba-theme.css">
+    <link rel="stylesheet" href="../css/asabiyyah-governance.css">
+    <style>
+        .patterns-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .pattern-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .pattern-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .pattern-icon {
+            font-size: 24px;
+        }
+        .pattern-header h3 {
+            flex: 1;
+            margin: 0;
+        }
+        .geometric-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .geometric-badge.tetrahedron {
+            background: #ff6b6b;
+            color: white;
+        }
+        .geometric-badge.cube {
+            background: #4ecdc4;
+            color: white;
+        }
+        .geometric-badge.octahedron {
+            background: #45b7d1;
+            color: white;
+        }
+        .pattern-description {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .pattern-details {
+            margin-bottom: 15px;
+        }
+        .detail-item {
+            margin-bottom: 10px;
+        }
+        .detail-item strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .detail-item code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        .detail-item ul {
+            margin: 5px 0;
+            padding-left: 20px;
+        }
+        .pattern-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .pattern-actions .btn {
+            flex: 1;
+        }
+        .provenance-hash {
+            font-family: monospace;
+            font-size: 11px;
+        }
+        .search-bar {
+            margin: 20px 0;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="../index.html">Meta-Log</a>
+            </div>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Collaboration</a></li>
+                <li><a href="execution-patterns.html">Execution Patterns</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Pure Function Patterns</h1>
+            <p class="subtitle">HD computation trie - Pure functions organized by BIP32 paths with deterministic resolution</p>
+        </section>
+
+        <section class="search-bar">
+            <input type="text" id="pattern-search" placeholder="Search execution patterns...">
+        </section>
+
+        <section class="patterns-container" id="patterns-container">
+            <p>Loading execution patterns...</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Meta-Log Substrate System</p>
+    </footer>
+
+    <script src="../js/canvasl-parser.js"></script>
+    <script src="../js/execution-patterns.js"></script>
+    <script>
+        let executionPatterns;
+        let allPatterns = [];
+        
+        document.addEventListener('DOMContentLoaded', async () => {
+            executionPatterns = new ExecutionPatterns();
+            
+            // Load patterns
+            allPatterns = await executionPatterns.loadPatterns();
+            
+            // Render patterns
+            executionPatterns.render('patterns-container');
+            
+            // Setup search
+            document.getElementById('pattern-search').addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                const filtered = allPatterns.filter(pattern => 
+                    pattern.name.toLowerCase().includes(query) ||
+                    (pattern.description && pattern.description.toLowerCase().includes(query)) ||
+                    (pattern.bip32Path && pattern.bip32Path.toLowerCase().includes(query))
+                );
+                
+                // Temporarily replace patterns array
+                const originalPatterns = executionPatterns.patterns;
+                executionPatterns.patterns = filtered;
+                executionPatterns.render('patterns-container');
+                executionPatterns.patterns = originalPatterns;
+            });
+        });
+    </script>
+</body>
+</html>
+

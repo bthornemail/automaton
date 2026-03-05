@@ -1,0 +1,24 @@
+<header>
+    <nav>
+        <div class="logo">
+            <svg width="60" height="60" viewBox="0 0 100 100">
+                <polygon points="50,10 90,30 90,70 50,90 10,70 10,30" fill="none" stroke="currentColor" stroke-width="2"/>
+                <polygon points="50,30 70,40 70,60 50,70 30,60 30,40" fill="currentColor" opacity="0.3"/>
+            </svg>
+            <a href="{{ site.baseurl }}/">{{ site.title }}</a>
+        </div>
+        <ul>
+            <li><a href="{{ site.baseurl }}/" {% if page.url == "/" %}class="active"{% endif %}>Home</a></li>
+            <li><a href="{{ site.baseurl }}/protocols/" {% if page.url contains "/protocols/" %}class="active"{% endif %}>Protocols</a></li>
+            <li><a href="{{ site.baseurl }}/WHAT-IS-META-LOG" {% if page.url contains "WHAT-IS-META-LOG" %}class="active"{% endif %}>What is Meta-Log?</a></li>
+            <li><a href="{{ site.baseurl }}/GETTING-STARTED" {% if page.url contains "GETTING-STARTED" %}class="active"{% endif %}>Getting Started</a></li>
+            <li><a href="{{ site.baseurl }}/API-REFERENCE" {% if page.url contains "API-REFERENCE" %}class="active"{% endif %}>API Reference</a></li>
+            {% if page.layout == "protocols" %}
+            <li><a href="{{ site.baseurl }}/protocols/merkaba-metatron/" {% if page.url contains "merkaba-metatron" %}class="active"{% endif %}>Merkaba Metatron</a></li>
+            <li><a href="{{ site.baseurl }}/protocols/membership/" {% if page.url contains "membership" %}class="active"{% endif %}>Membership</a></li>
+            <li><a href="{{ site.baseurl }}/protocols/collaboration/" {% if page.url contains "collaboration" %}class="active"{% endif %}>Collaboration</a></li>
+            <li><a href="{{ site.baseurl }}/protocols/governance/" {% if page.url contains "governance" %}class="active"{% endif %}>Governance</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+</header>

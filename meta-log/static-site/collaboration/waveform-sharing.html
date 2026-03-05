@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waveform Sharing - GitHub + Provenance Chains | Meta-Log</title>
+    <link rel="stylesheet" href="../css/merkaba-theme.css">
+    <link rel="stylesheet" href="../css/asabiyyah-governance.css">
+    <style>
+        .sharing-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .info-box {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .info-box h3 {
+            margin-top: 0;
+        }
+        .info-box code {
+            background: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+        .form-group textarea {
+            font-family: monospace;
+            font-size: 14px;
+        }
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .error-message {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .existing-evolutions {
+            margin-top: 40px;
+        }
+        .evolution-item {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="../index.html">Meta-Log</a>
+            </div>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Collaboration</a></li>
+                <li><a href="waveform-sharing.html">Share Pattern</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Pattern Sharing</h1>
+            <p class="subtitle">Share pure function patterns via GitHub + provenance chains in the HD computation trie</p>
+        </section>
+
+        <div class="sharing-container">
+            <div class="info-box">
+                <h3>How It Works</h3>
+                <ol>
+                    <li>Submit your execution pattern (code or CanvasL file)</li>
+                    <li>We generate a provenance chain (Merkle DAG) for your pattern</li>
+                    <li>Create a branch in <code>bthornemail/automaton-evolutions</code> public repo</li>
+                    <li>Your pattern gets integrated into the graph automatically</li>
+                    <li>A forum thread is created for discussion</li>
+                    <li>Everyone benefits from your contribution!</li>
+                </ol>
+                
+                <h4>Git Submodule</h4>
+                <p>
+                    The <code>automaton-evolutions</code> git submodule is already in the codebase.
+                    Branch from the public repo to share your evolutions:
+                </p>
+                <pre><code>git clone https://github.com/bthornemail/automaton-evolutions.git
+cd automaton-evolutions
+git checkout -b your-pattern-name
+# Add your pattern files
+git commit -m "Add execution pattern: your-pattern-name"
+git push origin your-pattern-name</code></pre>
+            </div>
+
+            <section id="submission-form-container">
+                <!-- Form will be rendered here -->
+            </section>
+
+            <section class="existing-evolutions">
+                <h2>Existing Evolutions</h2>
+                <div id="evolutions-list">
+                    <p>Loading evolutions from submodule...</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Meta-Log Substrate System</p>
+    </footer>
+
+    <script src="../js/canvasl-parser.js"></script>
+    <script src="../js/waveform-sharing.js"></script>
+    <script>
+        let waveformSharing;
+        
+        document.addEventListener('DOMContentLoaded', async () => {
+            waveformSharing = new WaveformSharing();
+            
+            // Render submission form
+            waveformSharing.renderSubmissionForm('submission-form-container');
+            
+            // Load existing evolutions
+            try {
+                const evolutions = await waveformSharing.loadExistingEvolutions();
+                const evolutionsList = document.getElementById('evolutions-list');
+                
+                if (evolutions.length === 0) {
+                    evolutionsList.innerHTML = '<p>No evolutions found. Be the first to share a pattern!</p>';
+                } else {
+                    evolutionsList.innerHTML = evolutions.map(evo => `
+                        <div class="evolution-item">
+                            <h4>${evo.name || 'Unnamed Evolution'}</h4>
+                            ${evo.description ? `<p>${evo.description}</p>` : ''}
+                            ${evo.githubBranch ? `<p><strong>Branch:</strong> <code>${evo.githubBranch}</code></p>` : ''}
+                        </div>
+                    `).join('');
+                }
+            } catch (e) {
+                console.warn('Could not load evolutions:', e);
+                document.getElementById('evolutions-list').innerHTML = 
+                    '<p>Evolutions will appear here once patterns are shared.</p>';
+            }
+        });
+    </script>
+</body>
+</html>
+

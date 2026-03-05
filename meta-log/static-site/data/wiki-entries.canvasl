@@ -1,0 +1,15 @@
+@version 1.0
+@schema wiki-entries-v1
+@dimension 4D
+@branch 01-ontology
+@role "Wiki Knowledge Base Entries"
+
+{"id":"geometric-consensus", "type":"wiki-entry", "title":"Geometric Consensus Voting", "content":"Polyhedral voting system where each shape represents a consensus level: Tetrahedron (MUST), Cube (MAY), Octahedron (SHOULD).", "tags":["governance", "consensus", "geometric"], "rumsfeld":{"KK":true, "KU":false, "UK":false, "UU":false}, "icon":"🗳️", "x":100, "y":100}
+
+{"id":"asabiyyah-governance", "type":"wiki-entry", "title":"Asabiyyah Social Solidarity", "content":"Asabiyyah is social solidarity and group cohesion - the bonds that hold a community together. Forms the foundation of membership governance.", "tags":["governance", "asabiyyah", "membership"], "rumsfeld":{"KK":true, "KU":true, "UK":false, "UU":false}, "icon":"🤝", "x":200, "y":100}
+
+{"id":"bip32-access", "type":"wiki-entry", "title":"BIP32 Federated Access Paths", "content":"Membership tiers grant access via BIP32 derivation paths: m/domain/org/dept/project/individual. Maps to geometric structures.", "tags":["BIP32", "federation", "access-control"], "rumsfeld":{"KK":true, "KU":false, "UK":false, "UU":false}, "icon":"🔐", "x":300, "y":100}
+
+{"edge":"geometric-consensus → asabiyyah-governance", "label":"foundation", "type":"conceptual"}
+{"edge":"asabiyyah-governance → bip32-access", "label":"implements", "type":"technical"}
+

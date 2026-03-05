@@ -1,0 +1,1 @@
+("8.10" ta6le ("df80b165d6242baf5a6b13297bd24179575bd7eb" . "f86752ba540c1df56571ac8b3c0789970d3f2608") (collects #"net" #"base64.rkt") (collects #"openssl" #"sha1.rkt") (collects #"racket" #"base.rkt") (collects #"racket" #"date.rkt") (collects #"racket" #"runtime-config.rkt") (collects #"uuid" #"main.rkt"))

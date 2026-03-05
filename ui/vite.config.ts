@@ -27,7 +27,8 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 5173,
     strictPort: true,
-    allowedHosts: ["universallifeprotocol.com"],
+    // Allow local reverse proxies / docker compose gateways in dev.
+    allowedHosts: ["universallifeprotocol.com", "localhost", "127.0.0.1"],
     proxy: {
       '/api': {
         target: 'http://localhost:3000',
@@ -83,5 +84,8 @@ export default defineConfig({
       '@codemirror/lang-markdown',
       '@codemirror/theme-one-dark'
     ],
+    // gpu.js is intentionally optional (loaded dynamically). Exclude it so Vite's
+    // dependency scan doesn't error when it's not installed.
+    exclude: ['gpu.js'],
   },
 })

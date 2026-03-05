@@ -1,0 +1,21 @@
+# Docker Compose for Meta-Log Static Site with Nginx
+version: '3.8'
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: meta-log-static
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./:/var/www/static-site:ro
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    restart: unless-stopped
+    networks:
+      - meta-log-network
+
+networks:
+  meta-log-network:
+    driver: bridge
+

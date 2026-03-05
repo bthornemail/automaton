@@ -1,0 +1,26 @@
+{
+  "ports": {
+    "udp": 9800,
+    "tcp": 8800,
+    "websocket": 3800
+  },
+  "storage": {
+    "path": "./e8-results"
+  },
+  "protocols": {
+    "ble": true,
+    "ipv6": true,
+    "websocket": true,
+    "wifi_mesh": true
+  },
+  "logging": {
+    "level": "info",
+    "file": "./logs/coordinator.log"
+  },
+  "canonicalization": {
+    "seed_range_size": 1000,
+    "total_seeds": 1000000,
+    "checkpoint_interval": 100000
+  }
+}
+

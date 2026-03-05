@@ -1,0 +1,21 @@
+@version 1.0
+@schema frbac-geometric-v1
+@dimension 4D
+@branch 01-ontology
+@visual obsidian-canvas
+@render polyhedral-voting
+@title "Federated Role-Based Access Control - Geometric Permission Manifold"
+
+{"id":"RootDomain", "type":"global-icosahedron", "label":"Root Domain", "vertices":12, "encoding":"{3,5}", "threshold":0.25, "icon":"🌐", "bip32":"m/0/0/0/0/0", "x":200, "y":100}
+{"id":"Federation", "type":"cube", "label":"Federation", "vertices":8, "encoding":"{4,3}", "parent":"#RootDomain", "threshold":0.50, "icon":"🏢", "bip32":"m/0/0/0/0/1", "x":100, "y":200}
+{"id":"Enterprise", "type":"tetrahedron", "label":"Enterprise", "vertices":4, "encoding":"{3,3}", "parent":"#Federation", "threshold":0.75, "icon":"🏭", "bip32":"m/0/0/0/1/0", "x":200, "y":200}
+{"id":"Division", "type":"octahedron", "label":"Division", "vertices":6, "encoding":"{3,4}", "parent":"#Enterprise", "dual":"#Cube", "icon":"📊", "bip32":"m/0/0/1/0/0", "x":300, "y":200}
+{"id":"Team", "type":"vertex", "label":"Team", "vertices":1, "encoding":"{ }", "parent":"#Division", "icon":"👥", "bip32":"m/0/1/0/0/0", "x":200, "y":300}
+
+{"edge":"RootDomain → Federation", "label":"delegates", "constraint":"φ(V)=0.25", "proof":"algebraic-duality"}
+{"edge":"Federation → Enterprise", "label":"inherits", "constraint":"β₀=1", "proof":"cross-domain"}
+{"edge":"Enterprise → Division", "label":"partitions", "constraint":"threshold=0.75"}
+{"edge":"Division → Team", "label":"maps-to", "constraint":"partition-safe", "proof":"speck256-signature"}
+
+{"id":"BIP32Derivation", "type":"path", "structure":"m/domain/org/dept/project/individual", "crypto":"speck256-hd", "verifies":"#Team"}
+

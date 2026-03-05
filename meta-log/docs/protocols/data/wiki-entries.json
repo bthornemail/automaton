@@ -1,0 +1,27 @@
+[
+    {
+        "id": "geometric-consensus",
+        "title": "Geometric Consensus Voting",
+        "content": "Polyhedral voting system where each shape represents a consensus level: Tetrahedron (MUST), Cube (MAY), Octahedron (SHOULD).",
+        "tags": ["governance", "consensus", "geometric"],
+        "rumsfeld": { "KK": true, "KU": false, "UK": false, "UU": false },
+        "links": []
+    },
+    {
+        "id": "asabiyyah-governance",
+        "title": "Asabiyyah Social Solidarity",
+        "content": "Asabiyyah is social solidarity and group cohesion - the bonds that hold a community together. Forms the foundation of membership governance.",
+        "tags": ["governance", "asabiyyah", "membership"],
+        "rumsfeld": { "KK": true, "KU": true, "UK": false, "UU": false },
+        "links": ["geometric-consensus"]
+    },
+    {
+        "id": "bip32-access",
+        "title": "BIP32 Federated Access Paths",
+        "content": "Membership tiers grant access via BIP32 derivation paths: m/domain/org/dept/project/individual. Maps to geometric structures.",
+        "tags": ["BIP32", "federation", "access-control"],
+        "rumsfeld": { "KK": true, "KU": false, "UK": false, "UU": false },
+        "links": ["asabiyyah-governance"]
+    }
+]
+
