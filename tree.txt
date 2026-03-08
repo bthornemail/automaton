@@ -1,0 +1,1314 @@
+.
+├── add-r5rs-integration-edges.jsonl
+├── AGENTS.md
+├── AGENT_USAGE.md
+├── ai-portal-agent-movement.canvasl
+├── all-jsonl.jsonl
+├── analyze-memory-snapshots.ts
+├── analyze-snapshots.ts
+├── API-REFERENCE.md
+├── ARCHITECTURE_ZUSTAND_VS_DATALOG_JSONL.md
+├── AUTHENTICATION_SETUP.md
+├── automaton.canvas.space.jsonl
+├── automaton.fast.canvasl
+├── automaton.gpt-oss:20b.canvasl
+├── automaton.jsonl
+├── automaton.jsonl.backup
+├── automaton-kernel.jsonl
+├── automaton-kernel.seed.jsonl
+├── automaton.llama3.2:latest.canvasl
+├── automaton-memory-spawner.ts
+├── automaton.metaverse.canvasl
+├── automaton.metverse.jsonl
+├── automaton.native.canvasl
+├── automaton.wordnet.canvasl
+├── automaton.zip
+├── backend.log
+├── backups
+│   └── jsonl
+├── benchmark-comparison-baseline-vs-ulp.json
+├── benchmark-results-baseline.json
+├── benchmark-results-baseline.jsonl
+├── benchmark-results-ulp.json
+├── benchmark-results-ulp.jsonl
+├── bootstrap-automaton.ts
+├── build-production.sh
+├── CLEANUP_TEST_ARTIFACTS.md
+├── CODEBASE_ANALYSIS.md
+├── CODE_EDITOR_INTEGRATION_COMPLETE.md
+├── command-router.ts
+├── complete-demo.ts
+├── DEDUPLICATION_PROVENANCE_EVALUATION.md
+├── demo-integration.ts
+├── deploy-k8s.sh
+├── DEPLOYMENT_CONFIGURATION.md
+├── DEPLOYMENT_GUIDE.md
+├── deploy-pm2.sh
+├── deploy-production-cloud.sh
+├── deploy-production.sh
+├── deploy.sh
+├── dist
+│   ├── analyze-memory-snapshots.d.ts
+│   ├── analyze-memory-snapshots.d.ts.map
+│   ├── analyze-memory-snapshots.js
+│   ├── analyze-memory-snapshots.js.map
+│   ├── analyze-snapshots.d.ts
+│   ├── analyze-snapshots.d.ts.map
+│   ├── analyze-snapshots.js
+│   ├── analyze-snapshots.js.map
+│   ├── automaton-memory-spawner.d.ts
+│   ├── automaton-memory-spawner.d.ts.map
+│   ├── automaton-memory-spawner.js
+│   ├── automaton-memory-spawner.js.map
+│   ├── bootstrap-automaton.d.ts
+│   ├── bootstrap-automaton.d.ts.map
+│   ├── bootstrap-automaton.js
+│   ├── bootstrap-automaton.js.map
+│   ├── command-router.d.ts
+│   ├── command-router.d.ts.map
+│   ├── command-router.js
+│   ├── command-router.js.map
+│   ├── complete-demo.d.ts
+│   ├── complete-demo.d.ts.map
+│   ├── complete-demo.js
+│   ├── complete-demo.js.map
+│   ├── demo-integration.d.ts
+│   ├── demo-integration.d.ts.map
+│   ├── demo-integration.js
+│   ├── demo-integration.js.map
+│   ├── evolutions
+│   ├── export-r5rs-functions-to-jsonl.d.ts
+│   ├── export-r5rs-functions-to-jsonl.d.ts.map
+│   ├── export-r5rs-functions-to-jsonl.js
+│   ├── export-r5rs-functions-to-jsonl.js.map
+│   ├── extract.jsonl.d.ts
+│   ├── extract.jsonl.d.ts.map
+│   ├── extract.jsonl.js
+│   ├── extract.jsonl.js.map
+│   ├── generate-variant-automaton-files.d.ts
+│   ├── generate-variant-automaton-files.d.ts.map
+│   ├── generate-variant-automaton-files.js
+│   ├── generate-variant-automaton-files.js.map
+│   ├── gpu-acceleration.d.ts
+│   ├── gpu-acceleration.d.ts.map
+│   ├── gpu-acceleration.js
+│   ├── gpu-acceleration.js.map
+│   ├── integrate-learning-system.d.ts
+│   ├── integrate-learning-system.d.ts.map
+│   ├── integrate-learning-system.js
+│   ├── integrate-learning-system.js.map
+│   ├── main.d.ts
+│   ├── main.d.ts.map
+│   ├── main.js
+│   ├── main.js.map
+│   ├── memory-leak-investigator.d.ts
+│   ├── memory-leak-investigator.d.ts.map
+│   ├── memory-leak-investigator.js
+│   ├── memory-leak-investigator.js.map
+│   ├── opencode-bridge.d.ts
+│   ├── opencode-bridge.d.ts.map
+│   ├── opencode-bridge.js
+│   ├── opencode-bridge.js.map
+│   ├── opencode-integration.d.ts
+│   ├── opencode-integration.d.ts.map
+│   ├── opencode-integration.js
+│   ├── opencode-integration.js.map
+│   ├── parsed.jsonl.d.ts
+│   ├── parsed.jsonl.d.ts.map
+│   ├── parsed.jsonl.js
+│   ├── parsed.jsonl.js.map
+│   ├── playwright.config.d.ts
+│   ├── playwright.config.d.ts.map
+│   ├── playwright.config.js
+│   ├── playwright.config.js.map
+│   ├── self-modification-demo.d.ts
+│   ├── self-modification-demo.d.ts.map
+│   ├── self-modification-demo.js
+│   ├── self-modification-demo.js.map
+│   ├── snapshot-all-evolutions.d.ts
+│   ├── snapshot-all-evolutions.d.ts.map
+│   ├── snapshot-all-evolutions.js
+│   ├── snapshot-all-evolutions.js.map
+│   ├── snapshot-automaton.d.ts
+│   ├── snapshot-automaton.d.ts.map
+│   ├── snapshot-automaton.js
+│   ├── snapshot-automaton.js.map
+│   ├── snapshot-automaton-memory.d.ts
+│   ├── snapshot-automaton-memory.d.ts.map
+│   ├── snapshot-automaton-memory.js
+│   ├── snapshot-automaton-memory.js.map
+│   ├── src
+│   ├── test-all-evolutions.d.ts
+│   ├── test-all-evolutions.d.ts.map
+│   ├── test-all-evolutions.js
+│   ├── test-all-evolutions.js.map
+│   ├── test-evolution-variants.d.ts
+│   ├── test-evolution-variants.d.ts.map
+│   ├── test-evolution-variants.js
+│   ├── test-evolution-variants.js.map
+│   ├── test-integration.d.ts
+│   ├── test-integration.d.ts.map
+│   ├── test-integration.js
+│   ├── test-integration.js.map
+│   ├── test-knowledge-systems.d.ts
+│   ├── test-knowledge-systems.d.ts.map
+│   ├── test-knowledge-systems.js
+│   ├── test-knowledge-systems.js.map
+│   ├── test-snapshot-analysis.d.ts
+│   ├── test-snapshot-analysis.d.ts.map
+│   ├── test-snapshot-analysis.js
+│   ├── test-snapshot-analysis.js.map
+│   ├── ui
+│   ├── ui-server.d.ts
+│   ├── ui-server.d.ts.map
+│   ├── ui-server.js
+│   ├── ui-server.js.map
+│   ├── ui-server-refactored.d.ts
+│   ├── ui-server-refactored.d.ts.map
+│   ├── ui-server-refactored.js
+│   ├── ui-server-refactored.js.map
+│   ├── validate-canvasl.d.ts
+│   ├── validate-canvasl.d.ts.map
+│   ├── validate-canvasl.js
+│   └── validate-canvasl.js.map
+├── DNS_CONFIGURATION_GUIDE.md
+├── DNS_CONFIGURATION.md
+├── docker
+│   ├── nginx.conf
+│   ├── nginx.production.conf
+│   └── nginx.simple.conf
+├── docker-compose.dev.yml
+├── docker-compose.online.yml
+├── docker-compose.production.yml
+├── docker-compose.test.yml
+├── docker-compose.yml
+├── Dockerfile.backend
+├── Dockerfile.backend.dev
+├── Dockerfile.ui
+├── DOCKER_SETUP_GUIDE.md
+├── docs
+│   ├── 00-Inbox
+│   ├── 01-R5RS-Expressions
+│   ├── 02-JSONL-Database-Adapter
+│   ├── 03-Metaverse-Canvas
+│   ├── 04-CanvasL
+│   ├── 05-Meta-Log
+│   ├── 06-Meta-Log-Adapters
+│   ├── 07-Meta-Log-Db
+│   ├── 08-Meta-Log-Plugin
+│   ├── 09-UI-Integration
+│   ├── 10-Github-CI-CD-Workflow
+│   ├── 11-Automatons
+│   ├── 12-Automatons-CanvasL
+│   ├── 13-Federated-Provenance-Meta-Log
+│   ├── 14-Automaton-Evolution-Logging
+│   ├── 15-Automaton-Evolution-Testing-Optimizing
+│   ├── 16-Knowledge-Extraction-Propagation
+│   ├── 17-Automaton-User-Interactions
+│   ├── 18-Metaverse-Portal-Interface
+│   ├── 19-Agent-Procedures-Constraints-API
+│   ├── 20-Metaverse-Canvas-Portal
+│   ├── 21-Metavers-AI-Portal
+│   ├── 22-Meta-Log-CanvasL-Protocol-Specification
+│   ├── 23-Meta-Log-Emacs-Package
+│   ├── 25-Hopf-Fibrations
+│   ├── 26-ADB
+│   ├── 3D_IMPLEMENTATION_PHASE1_START.md
+│   ├── 72-Federated-Consensus.md
+│   ├── 99-Logs
+│   ├── AGENT_API_PHASE1_COMPLETE.md
+│   ├── AGENT_API_PHASE1_START.md
+│   ├── CI-PIPELINE-ADAPTER.md
+│   ├── ENHANCEMENTS_COMPLETE.md
+│   ├── ENHANCEMENTS_FINAL_REPORT.md
+│   ├── ENHANCEMENTS_FINAL_SUMMARY.md
+│   ├── ENHANCEMENTS_IMPLEMENTATION_PLAN.md
+│   ├── ENHANCEMENTS_PROGRESS.md
+│   ├── Expanded E8 Manifold Simulations and Weyl Group Applications.md
+│   ├── FUTURE_ENHANCEMENTS_SUMMARY.md
+│   ├── GEOMETRIC-CONSENSUS-FOUNDATION.md
+│   ├── GEOMETRIC-CONSENSUS-IMPLEMENTATION.md
+│   ├── INCOMPLETE_TASKS_PROGRESS.md
+│   ├── INCOMPLETE_TASKS_REVIEW.md
+│   ├── MCP_PATTERNS.md
+│   ├── NEXT_PHASE_COMPLETE.md
+│   ├── NEXT_PHASE_READY.md
+│   ├── NEXT_STEPS_COMPLETE.md
+│   ├── PHASE_TRANSITION_COMPLETE.md
+│   ├── Real World Use Cases for the Epistemic Observability Engine.md
+│   ├── TESTING_COMPLETE.md
+│   └── TESTING_ENHANCEMENTS_COMPLETE.md
+├── DOMAIN_CONFIGURATION_GUIDE.md
+├── ecosystem.config.js
+├── ENVIRONMENT_SETUP_GUIDE.md
+├── evolutions
+│   ├── advanced-automaton
+│   ├── automaton-evolved
+│   ├── automaton-memory-optimized
+│   ├── automaton-runner
+│   ├── automaton-scalable
+│   ├── continuous-automaton
+│   ├── document-knowledge-extractor
+│   ├── learning-automaton
+│   ├── natural-language-query
+│   ├── obsidian-frontmatter-knowledge-model
+│   ├── ollama-automaton
+│   ├── ORGANIZATION_COMPLETE.md
+│   ├── README-LEARNING-SYSTEM.md
+│   └── README.md
+├── evolution-variants
+│   ├── automaton.fast.canvasl
+│   ├── automaton.gpt-oss:20b.canvasl
+│   ├── automaton.llama3.2:latest.canvasl
+│   └── automaton.native.canvasl
+├── examples
+│   ├── automaton.canvasl
+│   ├── automaton.canvasl.txt
+│   ├── automaton.canvas.space.canvasl
+│   ├── automaton.canvas.space.canvasl.txt
+│   ├── automaton-kernel.canvasl
+│   ├── automaton-kernel.canvasl.txt
+│   ├── automaton-kernel.seed.canvasl
+│   ├── automaton-kernel.seed.canvasl.txt
+│   ├── jsonl-with-function-refs.jsonl
+│   └── jsonl-with-function-refs.jsonl.txt
+├── export-r5rs-functions-to-jsonl.ts
+├── extracted-jsonl.jsonl
+├── extract.jsonl.ts
+├── extract.jsonl.ts~
+├── generate.metaverse.jsonl
+├── GENERATE_METAVERSE.md
+├── generate-variant-automaton-files.ts
+├── get_helm.sh
+├── GIT_CLEANUP_SUMMARY.md
+├── golden
+│   └── ulp-producer
+├── gpu-acceleration.ts
+├── GPU_INSTALLATION.md
+├── grok_files
+│   ├── 01-Grok.md
+│   ├── 02-Grok.md
+│   ├── 03-Grok.md
+│   ├── 04-Grok.md
+│   ├── 05-Grok.md
+│   ├── 06-Grok.md
+│   ├── 07-Grok.md
+│   ├── 08-Grok.md
+│   ├── 09-Grok.md
+│   ├── 10-Grok.md
+│   ├── 11-Grok.md
+│   ├── 12-Grok.md
+│   ├── 13-Grok.md
+│   ├── 14-Grok.md
+│   ├── 15-Grok.md
+│   ├── 16-Grok.md
+│   ├── 17-Grok.md
+│   ├── 18-Grok.md
+│   ├── 19-Grok.md
+│   ├── 20-Grok.md
+│   ├── 21-Grok.md
+│   ├── 22-Grok.md
+│   ├── 23-Grok.md
+│   ├── 24-Grok.md
+│   ├── 25-Grok.md
+│   ├── 26-Grok.md
+│   ├── 27-Grok.md
+│   ├── 28-Grok.md
+│   ├── 29-Grok.md
+│   ├── 30-Grok.md
+│   ├── 31-Grok.md
+│   ├── 32-Grok.md
+│   ├── 33-Grok.md
+│   ├── 34-Grok.md
+│   ├── 35-Grok.md
+│   ├── 36-Grok.md
+│   ├── 37-Grok.md
+│   ├── 38-Grok.md
+│   ├── 39-Grok.md
+│   ├── 40-Grok.md
+│   ├── 41-Grok.md
+│   ├── 42-Grok.md
+│   ├── 43-Grok.md
+│   ├── 44-Grok.md
+│   ├── 45-Grok.md
+│   ├── 46-Grok.md
+│   ├── 47-Grok.md
+│   ├── 48-Grok.md
+│   ├── 49-Grok.md
+│   ├── 50-Grok.md
+│   ├── 51-Grok.md
+│   ├── 52-Grok.md
+│   ├── 53-Grok.md
+│   ├── 54-Grok.md
+│   ├── 55-Grok.md
+│   ├── 56-Grok.md
+│   ├── 57-Grok.md
+│   ├── 58-Grok.md
+│   └── 59-Grok.md
+├── helm
+├── helm-v3.19.0-linux-amd64.tar.gz
+├── IDENTITY-EVOLUTION-0D-GUIDE.md
+├── integrate-learning-system.ts
+├── jest.config.js
+├── k8s
+│   ├── 01-automaton-deployment.yaml
+│   ├── 02-ingress-and-scaling.yaml
+│   ├── 03-monitoring.yaml
+│   ├── AGENT_COLLABORATION_README.md
+│   ├── AGENT_COLLABORATION_STATUS.md
+│   ├── agent-collaboration.yaml
+│   ├── backend
+│   ├── config
+│   ├── frontend
+│   ├── loadbalancer.yaml
+│   ├── local-deployment.yaml
+│   ├── minikube-ingress.yaml
+│   ├── MINIKUBE_TROUBLESHOOTING.md
+│   ├── monitoring
+│   ├── namespace
+│   ├── {namespace,config,backend,frontend,monitoring}
+│   ├── nodeport.yaml
+│   ├── production-ingress.yaml
+│   ├── production-loadbalancer.yaml
+│   ├── secrets.yaml
+│   ├── secure-ingress.yaml
+│   ├── security
+│   ├── smtp-setup.md
+│   └── test-ingress.yaml
+├── K8S_ACCESS_GUIDE.md
+├── knowledge-base.jsonl
+├── knowledge-base-test.jsonl
+├── KNOWLEDGE_SYSTEMS_FIXES.md
+├── KNOWLEDGE_SYSTEMS_TEST_REPORT.md
+├── LEARNING_PATTERNS_SYSTEM.md
+├── linux-amd64
+│   ├── LICENSE
+│   └── README.md
+├── logs
+│   ├── automaton-combined.log
+│   ├── automaton-error.log
+│   └── automaton-out.log
+├── main.ts
+├── main.ts~
+├── mcp.json
+├── MEMORY_LEAK_FIXES.md
+├── memory-leak-investigator.ts
+├── MEMORY_OPTIMIZATION_GUIDE.md
+├── meta-log
+│   ├── automaton-evolutions
+│   ├── CHANGELOG.md
+│   ├── CLAUDE.md
+│   ├── coverage
+│   ├── demos
+│   ├── dev-docs
+│   ├── docker
+│   ├── docs
+│   ├── examples
+│   ├── federation-data
+│   ├── install-dependencies.sh
+│   ├── install.sh
+│   ├── k8s
+│   ├── LICENSE
+│   ├── LOGOS_IMPLEMENTATION_PLAN.md
+│   ├── LOGOS_PROGRESS_REPORT.md
+│   ├── LOGOS_SESSION_SUMMARY.md
+│   ├── meta-log.el
+│   ├── meta-log.elc
+│   ├── modules
+│   ├── mosquitto
+│   ├── pytest.ini
+│   ├── racket-core
+│   ├── README.md
+│   ├── RELEASE_NOTES_v1.0.0-e8.md
+│   ├── requirements.txt
+│   ├── scheme
+│   ├── scripts
+│   ├── services
+│   ├── static-site
+│   ├── tests
+│   └── venv
+├── meta-log-db
+│   ├── CHANGELOG.md
+│   ├── dist
+│   ├── docs
+│   ├── FIX_SECRETS.md
+│   ├── jest.config.js
+│   ├── LICENSE
+│   ├── node_modules
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── README.md
+│   ├── RELEASE_NOTES_v1.1.0.md
+│   ├── remove-secrets-from-history.sh
+│   ├── rollup.config.js
+│   ├── scripts
+│   ├── src
+│   ├── test-polyhedra-integration.mjs
+│   ├── tsconfig.base.json
+│   ├── tsconfig.browser.json
+│   ├── tsconfig.json
+│   ├── UPDATE_REMOTE_BRANCH.md
+│   └── update-remote-branch.sh
+├── MIGRATION_COMPLETE.md
+├── monitoring
+│   ├── alertmanager
+│   ├── grafana
+│   ├── prometheus
+│   └── prometheus.yml
+├── node_modules
+│   ├── accepts
+│   ├── acorn
+│   ├── acorn-import-attributes
+│   ├── acorn-jsx
+│   ├── acorn-walk
+│   ├── @adraffy
+│   ├── aes-js
+│   ├── @ai-sdk
+│   ├── ajv
+│   ├── @alloc
+│   ├── ansi-escapes
+│   ├── ansi-regex
+│   ├── ansi-styles
+│   ├── anymatch
+│   ├── @apm-js-collab
+│   ├── arg
+│   ├── argparse
+│   ├── asap
+│   ├── async
+│   ├── asynckit
+│   ├── @babel
+│   ├── babel-jest
+│   ├── babel-plugin-istanbul
+│   ├── babel-plugin-jest-hoist
+│   ├── babel-preset-current-node-syntax
+│   ├── babel-preset-jest
+│   ├── balanced-match
+│   ├── base64id
+│   ├── baseline-browser-mapping
+│   ├── basic-auth
+│   ├── @bcoe
+│   ├── bcryptjs
+│   ├── before-after-hook
+│   ├── binary-extensions
+│   ├── bintrees
+│   ├── body-parser
+│   ├── brace-expansion
+│   ├── braces
+│   ├── browserslist
+│   ├── bser
+│   ├── bs-logger
+│   ├── buffer-equal-constant-time
+│   ├── buffer-from
+│   ├── bytes
+│   ├── call-bind-apply-helpers
+│   ├── call-bound
+│   ├── callsites
+│   ├── camelcase
+│   ├── caniuse-lite
+│   ├── chalk
+│   ├── char-regex
+│   ├── chokidar
+│   ├── ci-info
+│   ├── cjs-module-lexer
+│   ├── cliui
+│   ├── cluster-key-slot
+│   ├── @cnakazawa
+│   ├── co
+│   ├── @codemirror
+│   ├── collect-v8-coverage
+│   ├── color
+│   ├── color-convert
+│   ├── color-name
+│   ├── @colors
+│   ├── color-string
+│   ├── combined-stream
+│   ├── commander
+│   ├── component-emitter
+│   ├── compressible
+│   ├── compression
+│   ├── concat-map
+│   ├── content-disposition
+│   ├── content-type
+│   ├── convert-source-map
+│   ├── cookie
+│   ├── cookiejar
+│   ├── cookie-signature
+│   ├── cors
+│   ├── create-require
+│   ├── crelt
+│   ├── cross-spawn
+│   ├── @cspotcode
+│   ├── @dabh
+│   ├── debug
+│   ├── decamelize
+│   ├── dedent
+│   ├── deep-is
+│   ├── deepmerge
+│   ├── delayed-stream
+│   ├── depd
+│   ├── detect-libc
+│   ├── detect-newline
+│   ├── dezalgo
+│   ├── diff
+│   ├── dijkstrajs
+│   ├── dotenv
+│   ├── dunder-proto
+│   ├── dynamic-dedupe
+│   ├── eastasianwidth
+│   ├── ecdsa-sig-formatter
+│   ├── ee-first
+│   ├── electron-to-chromium
+│   ├── emittery
+│   ├── @emnapi
+│   ├── emoji-regex
+│   ├── enabled
+│   ├── encodeurl
+│   ├── engine.io
+│   ├── engine.io-parser
+│   ├── enhanced-resolve
+│   ├── error-ex
+│   ├── escalade
+│   ├── escape-html
+│   ├── escape-string-regexp
+│   ├── es-define-property
+│   ├── es-errors
+│   ├── @eslint
+│   ├── eslint
+│   ├── @eslint-community
+│   ├── eslint-scope
+│   ├── eslint-visitor-keys
+│   ├── es-object-atoms
+│   ├── espree
+│   ├── esprima
+│   ├── esquery
+│   ├── esrecurse
+│   ├── es-set-tostringtag
+│   ├── estraverse
+│   ├── esutils
+│   ├── etag
+│   ├── ethers
+│   ├── eventsource-parser
+│   ├── execa
+│   ├── exit-x
+│   ├── expect
+│   ├── express
+│   ├── fast-content-type-parse
+│   ├── fast-deep-equal
+│   ├── fast-glob
+│   ├── fast-json-stable-stringify
+│   ├── fast-levenshtein
+│   ├── fastq
+│   ├── fast-safe-stringify
+│   ├── fb-watchman
+│   ├── fecha
+│   ├── file-entry-cache
+│   ├── fill-range
+│   ├── finalhandler
+│   ├── find-up
+│   ├── flat-cache
+│   ├── flatted
+│   ├── fn.name
+│   ├── foreground-child
+│   ├── form-data
+│   ├── formidable
+│   ├── forwarded
+│   ├── forwarded-parse
+│   ├── fresh
+│   ├── fs.realpath
+│   ├── function-bind
+│   ├── @gar
+│   ├── gensync
+│   ├── get-caller-file
+│   ├── get-intrinsic
+│   ├── get-package-type
+│   ├── get-proto
+│   ├── get-stream
+│   ├── glob
+│   ├── globals
+│   ├── glob-parent
+│   ├── gopd
+│   ├── graceful-fs
+│   ├── graphemer
+│   ├── @hapi
+│   ├── has-flag
+│   ├── hasown
+│   ├── has-symbols
+│   ├── has-tostringtag
+│   ├── helmet
+│   ├── html-escaper
+│   ├── http-errors
+│   ├── @humanfs
+│   ├── human-signals
+│   ├── @humanwhocodes
+│   ├── iconv-lite
+│   ├── ignore
+│   ├── import-fresh
+│   ├── import-in-the-middle
+│   ├── import-local
+│   ├── imurmurhash
+│   ├── inflight
+│   ├── inherits
+│   ├── ipaddr.js
+│   ├── @isaacs
+│   ├── is-arrayish
+│   ├── is-binary-path
+│   ├── is-core-module
+│   ├── isexe
+│   ├── is-extglob
+│   ├── is-fullwidth-code-point
+│   ├── is-generator-fn
+│   ├── is-glob
+│   ├── is-number
+│   ├── is-promise
+│   ├── is-stream
+│   ├── @istanbuljs
+│   ├── istanbul-lib-coverage
+│   ├── istanbul-lib-instrument
+│   ├── istanbul-lib-report
+│   ├── istanbul-lib-source-maps
+│   ├── istanbul-reports
+│   ├── jackspeak
+│   ├── @jest
+│   ├── jest
+│   ├── jest-changed-files
+│   ├── jest-circus
+│   ├── jest-cli
+│   ├── jest-config
+│   ├── jest-diff
+│   ├── jest-docblock
+│   ├── jest-each
+│   ├── jest-environment-node
+│   ├── jest-haste-map
+│   ├── jest-leak-detector
+│   ├── jest-matcher-utils
+│   ├── jest-message-util
+│   ├── jest-mock
+│   ├── jest-pnp-resolver
+│   ├── jest-regex-util
+│   ├── jest-resolve
+│   ├── jest-resolve-dependencies
+│   ├── jest-runner
+│   ├── jest-runtime
+│   ├── jest-snapshot
+│   ├── jest-util
+│   ├── jest-validate
+│   ├── jest-watcher
+│   ├── jest-worker
+│   ├── jiti
+│   ├── joi
+│   ├── @jridgewell
+│   ├── jsesc
+│   ├── json5
+│   ├── json-buffer
+│   ├── json-parse-even-better-errors
+│   ├── json-schema
+│   ├── json-schema-traverse
+│   ├── json-stable-stringify-without-jsonify
+│   ├── jsonwebtoken
+│   ├── js-tokens
+│   ├── js-yaml
+│   ├── jwa
+│   ├── jws
+│   ├── keyv
+│   ├── kuler
+│   ├── leven
+│   ├── levn
+│   ├── @lezer
+│   ├── lightningcss
+│   ├── lightningcss-linux-x64-gnu
+│   ├── lightningcss-linux-x64-musl
+│   ├── lines-and-columns
+│   ├── locate-path
+│   ├── lodash
+│   ├── lodash.includes
+│   ├── lodash.isboolean
+│   ├── lodash.isinteger
+│   ├── lodash.isnumber
+│   ├── lodash.isplainobject
+│   ├── lodash.isstring
+│   ├── lodash.merge
+│   ├── lodash.once
+│   ├── logform
+│   ├── lru-cache
+│   ├── magic-string
+│   ├── make-dir
+│   ├── make-error
+│   ├── makeerror
+│   ├── @marijn
+│   ├── math-intrinsics
+│   ├── media-typer
+│   ├── merge2
+│   ├── merge-descriptors
+│   ├── merge-stream
+│   ├── methods
+│   ├── micromatch
+│   ├── mime-db
+│   ├── mime-types
+│   ├── mimic-fn
+│   ├── minimatch
+│   ├── minimist
+│   ├── mkdirp
+│   ├── module-details-from-path
+│   ├── morgan
+│   ├── ms
+│   ├── nanoid
+│   ├── napi-postinstall
+│   ├── @napi-rs
+│   ├── natural-compare
+│   ├── negotiator
+│   ├── @noble
+│   ├── node-abi
+│   ├── node-int64
+│   ├── @nodelib
+│   ├── node-releases
+│   ├── normalize-path
+│   ├── @npmcli
+│   ├── npm-run-path
+│   ├── object-assign
+│   ├── object-inspect
+│   ├── @octokit
+│   ├── once
+│   ├── one-time
+│   ├── onetime
+│   ├── on-finished
+│   ├── on-headers
+│   ├── @opencode-ai
+│   ├── @opentelemetry
+│   ├── optionator
+│   ├── package-json-from-dist
+│   ├── @paralleldrive
+│   ├── parent-module
+│   ├── parse-json
+│   ├── parseurl
+│   ├── path-exists
+│   ├── path-is-absolute
+│   ├── path-key
+│   ├── path-parse
+│   ├── path-scurry
+│   ├── path-to-regexp
+│   ├── pg-int8
+│   ├── pg-protocol
+│   ├── pg-types
+│   ├── picocolors
+│   ├── picomatch
+│   ├── pirates
+│   ├── pkg-dir
+│   ├── @pkgjs
+│   ├── @pkgr
+│   ├── @playwright
+│   ├── playwright
+│   ├── playwright-core
+│   ├── p-limit
+│   ├── p-locate
+│   ├── pngjs
+│   ├── postcss
+│   ├── postgres-array
+│   ├── postgres-bytea
+│   ├── postgres-date
+│   ├── postgres-interval
+│   ├── prelude-ls
+│   ├── pretty-format
+│   ├── @prisma
+│   ├── prom-client
+│   ├── proxy-addr
+│   ├── p-try
+│   ├── punycode
+│   ├── pure-rand
+│   ├── qrcode
+│   ├── qs
+│   ├── queue-microtask
+│   ├── range-parser
+│   ├── raw-body
+│   ├── react-is
+│   ├── readable-stream
+│   ├── readdirp
+│   ├── @redis
+│   ├── redis
+│   ├── require-directory
+│   ├── require-in-the-middle
+│   ├── require-main-filename
+│   ├── resolve
+│   ├── resolve-cwd
+│   ├── resolve-from
+│   ├── reusify
+│   ├── router
+│   ├── run-parallel
+│   ├── safe-buffer
+│   ├── safer-buffer
+│   ├── safe-stable-stringify
+│   ├── semver
+│   ├── send
+│   ├── @sentry
+│   ├── @sentry-internal
+│   ├── serve-static
+│   ├── set-blocking
+│   ├── setprototypeof
+│   ├── shebang-command
+│   ├── shebang-regex
+│   ├── shimmer
+│   ├── side-channel
+│   ├── side-channel-list
+│   ├── side-channel-map
+│   ├── side-channel-weakmap
+│   ├── signal-exit
+│   ├── @sinclair
+│   ├── @sinonjs
+│   ├── slash
+│   ├── @socket.io
+│   ├── socket.io
+│   ├── socket.io-adapter
+│   ├── socket.io-parser
+│   ├── @so-ric
+│   ├── source-map
+│   ├── source-map-js
+│   ├── source-map-support
+│   ├── sprintf-js
+│   ├── stack-trace
+│   ├── stack-utils
+│   ├── @standard-schema
+│   ├── statuses
+│   ├── string_decoder
+│   ├── string-length
+│   ├── string-width
+│   ├── string-width-cjs
+│   ├── strip-ansi
+│   ├── strip-ansi-cjs
+│   ├── strip-bom
+│   ├── strip-final-newline
+│   ├── strip-json-comments
+│   ├── style-mod
+│   ├── superagent
+│   ├── supertest
+│   ├── supports-color
+│   ├── supports-preserve-symlinks-flag
+│   ├── synckit
+│   ├── @tailwindcss
+│   ├── tailwindcss
+│   ├── tapable
+│   ├── tdigest
+│   ├── test-exclude
+│   ├── text-hex
+│   ├── tmpl
+│   ├── toidentifier
+│   ├── @tootallnate
+│   ├── to-regex-range
+│   ├── tree-kill
+│   ├── triple-beam
+│   ├── ts-api-utils
+│   ├── @tsconfig
+│   ├── tsconfig
+│   ├── ts-jest
+│   ├── tslib
+│   ├── ts-node
+│   ├── ts-node-dev
+│   ├── @tybys
+│   ├── type-check
+│   ├── type-detect
+│   ├── type-fest
+│   ├── type-is
+│   ├── @types
+│   ├── typescript
+│   ├── @typescript-eslint
+│   ├── underscore
+│   ├── undici-types
+│   ├── @ungap
+│   ├── universal-user-agent
+│   ├── unpipe
+│   ├── @unrs
+│   ├── unrs-resolver
+│   ├── update-browserslist-db
+│   ├── uri-js
+│   ├── util-deprecate
+│   ├── v8-compile-cache-lib
+│   ├── v8-to-istanbul
+│   ├── vary
+│   ├── w3c-keyname
+│   ├── walker
+│   ├── which
+│   ├── which-module
+│   ├── winston
+│   ├── winston-transport
+│   ├── wordnet-db
+│   ├── wordpos
+│   ├── word-wrap
+│   ├── wrap-ansi
+│   ├── wrap-ansi-cjs
+│   ├── wrappy
+│   ├── write-file-atomic
+│   ├── ws
+│   ├── xtend
+│   ├── y18n
+│   ├── yallist
+│   ├── yargs
+│   ├── yargs-parser
+│   ├── yn
+│   └── yocto-queue
+├── opencode-bridge.ts
+├── opencode-integration.cjs
+├── OPENCODE_INTEGRATION.md
+├── opencode-integration.ts
+├── opencode.jsonc
+├── OPENCODE_PLUGIN_INTEGRATION.md
+├── OPENCODE_USAGE.md
+├── OPENCOD_INTEGRATION_USAGE.md
+├── OPTIMIZED_SELF_INSTANTIATION.md
+├── package.json
+├── package-lock.json
+├── parsed.jsonl.ts
+├── parsed.jsonl.ts~
+├── playwright.config.ts
+├── playwright-report
+│   └── index.html
+├── plugin
+│   └── meta-log-plugin
+├── PM2_README.md
+├── PRODUCTION_DEPLOYMENT_GUIDE.md
+├── PROVENANCE_DEDUPLICATION_ALL_AUTOMATONS.md
+├── PROVENANCE_DEDUPLICATION_IMPLEMENTATION.md
+├── r5rs-canvas-engine.scm
+├── r5rs-functions-trie.jsonl
+├── README.md
+├── README-R5RS-ENGINE.md
+├── RECOMMENDATIONS-IMPLEMENTED.md
+├── REFACTORING_COMPLETE.md
+├── SCALING-GUIDE.md
+├── SCALING-QUICK-START.md
+├── scripts
+│   ├── append-to-port-matroid.sh
+│   ├── benchmark-knowledge-extraction.ts
+│   ├── compare-phase-extraction.ts
+│   ├── emit-port-matroid-envelope-demo.js
+│   ├── fix-evolved-ids.py
+│   ├── generate-evolution-variants.ts
+│   ├── generate-k8s-config.sh
+│   ├── generate-obsidian-canvas.ts
+│   ├── golden-replay.sh
+│   ├── portal-gate.mjs
+│   ├── run-automaton.sh
+│   ├── test-agent-api.sh
+│   └── test-opencode-integration.sh
+├── SECURITY_IMPLEMENTATION.md
+├── SEED-REGENERATION-GUIDE.md
+├── self-modification-demo.ts
+├── server.log
+├── setup-ollama.sh
+├── setup-opencode-plugin.sh
+├── snapshot-all-evolutions.ts
+├── SNAPSHOT-ANALYSIS-TEST-RUN.md
+├── snapshot-automaton-memory.ts
+├── snapshot-automaton.ts
+├── speak-generate-templates
+│   ├── AGENTS.md
+│   ├── AGENT_USAGE.md
+│   ├── CANVASL_README.md
+│   ├── CLAUDE.md
+│   ├── coturn.conf
+│   ├── dist
+│   ├── docker-compose.yml
+│   ├── Dockerfile
+│   ├── DOCKER.md
+│   ├── docs
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── lsp-server
+│   ├── mcp.json
+│   ├── mcp-server
+│   ├── nginx.conf
+│   ├── node_modules
+│   ├── opencode.jsonc
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── public
+│   ├── README.md
+│   ├── SPEECH_FEATURES.md
+│   ├── src
+│   ├── test-org-mode.js
+│   ├── TEST_RESULTS.md
+│   ├── test-runner.html
+│   ├── tests
+│   └── vite.config.js
+├── src
+│   ├── api
+│   ├── auth
+│   ├── ci
+│   ├── config
+│   ├── database
+│   ├── middleware
+│   ├── monitoring
+│   ├── routes
+│   ├── server
+│   ├── services
+│   ├── shared
+│   ├── __tests__
+│   └── types
+├── start-dev.sh
+├── start-prod.sh
+├── start-ui-dev.sh
+├── template-projector
+│   ├── dist
+│   ├── node_modules
+│   ├── package.json
+│   ├── playwright-report
+│   ├── README.md
+│   └── test-results
+├── test-all-evolutions.ts
+├── TEST_ANALYSIS.md
+├── test-deployment.sh
+├── test-evolution-variants.ts
+├── TEST_FIXES_SUMMARY.md
+├── test-integration.ts
+├── test-knowledge-systems.ts
+├── TEST_REDUCTION_SUMMARY.md
+├── test-results
+│   ├── accessibility-Automaton-UI-407ba-uld-have-proper-ARIA-labels-chromium
+│   ├── agent-communication-Automa-8b53f-ch-between-different-agents-chromium
+│   ├── autonomous-canvasl-Autonom-28d01-ave-all-8-dimensions-0D-7D--firefox
+│   ├── autonomous-canvasl-Autonom-28d01-ave-all-8-dimensions-0D-7D--firefox-retry1
+│   ├── autonomous-canvasl-Autonom-2e34a-erve-CanvasL-format-on-save-firefox
+│   ├── autonomous-canvasl-Autonom-2e34a-erve-CanvasL-format-on-save-firefox-retry1
+│   ├── autonomous-canvasl-Autonom-3bf84-ence-all-5-foundation-files-firefox
+│   ├── autonomous-canvasl-Autonom-3bf84-ence-all-5-foundation-files-firefox-retry1
+│   ├── autonomous-canvasl-Autonom-48d20-h-view-with-nodes-and-edges-firefox
+│   ├── autonomous-canvasl-Autonom-48d20-h-view-with-nodes-and-edges-firefox-retry1
+│   ├── autonomous-canvasl-Autonom-64de8--centroid-canvasl-correctly-firefox
+│   ├── autonomous-canvasl-Autonom-64de8--centroid-canvasl-correctly-firefox-retry1
+│   ├── autonomous-canvasl-Autonom-9f977-ion-metadata-in-all-entries-firefox
+│   ├── autonomous-canvasl-Autonom-9f977-ion-metadata-in-all-entries-firefox-retry1
+│   ├── autonomous-canvasl-Autonom-a71a9-n-instructions-in-seed-file-firefox
+│   ├── autonomous-canvasl-Autonom-a71a9-n-instructions-in-seed-file-firefox-retry1
+│   ├── autonomous-canvasl-Autonom-a7701-rnel-seed-canvasl-correctly-firefox
+│   ├── autonomous-canvasl-Autonom-a7701-rnel-seed-canvasl-correctly-firefox-retry1
+│   ├── autonomous-canvasl-Autonom-b2bf9-automaton-canvasl-correctly-firefox
+│   ├── autonomous-canvasl-Autonom-b2bf9-automaton-canvasl-correctly-firefox-retry1
+│   ├── autonomous-canvasl-Autonom-fccc3-ous-basis-canvasl-correctly-firefox
+│   └── autonomous-canvasl-Autonom-fccc3-ous-basis-canvasl-correctly-firefox-retry1
+├── TEST_RESULTS_ANALYSIS.md
+├── tests
+│   ├── e2e
+│   ├── performance
+│   ├── setup.ts
+│   └── unit
+├── test-snapshot-analysis.ts
+├── TEST_STATUS.md
+├── test-variants
+│   └── automaton.fast.canvasl
+├── tree.txt
+├── tsconfig.json
+├── ui
+│   ├── automaton-ui-build.tar.gz
+│   ├── coverage
+│   ├── dist
+│   ├── Dockerfile
+│   ├── Dockerfile.dev
+│   ├── IMPLEMENTATION_NOTES.md
+│   ├── index.html
+│   ├── LEZER-SETUP.md
+│   ├── nginx.conf
+│   ├── node_modules
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── postcss.config.js
+│   ├── public
+│   ├── REACT_DEVTOOLS_GUIDE.md
+│   ├── README.md
+│   ├── src
+│   ├── tailwind.config.js
+│   ├── tsconfig.json
+│   ├── ui.log
+│   ├── vite.config.ts
+│   └── vitest.config.ts
+├── ui.log
+├── ui-server-package.json
+├── ui-server-refactored.ts
+├── ui-server.ts
+├── UNIFIED_UI_ARCHITECTURE.md
+├── universallifeprotocol.com.csr
+├── universallifeprotocol.com.key
+├── validate-canvasl.ts
+├── verify.sh
+├── WEBLLM_INTEGRATION.md
+└── wiki
+    └── system
+
+649 directories, 482 files
+.
+├── add-r5rs-integration-edges.jsonl
+├── AGENTS.md
+├── AGENT_USAGE.md
+├── ai-portal-agent-movement.canvasl
+├── all-jsonl.jsonl
+├── analyze-memory-snapshots.ts
+├── analyze-snapshots.ts
+├── API-REFERENCE.md
+├── ARCHITECTURE_ZUSTAND_VS_DATALOG_JSONL.md
+├── AUTHENTICATION_SETUP.md
+├── automaton.canvas.space.jsonl
+├── automaton.fast.canvasl
+├── automaton.gpt-oss:20b.canvasl
+├── automaton.jsonl
+├── automaton.jsonl.backup
+├── automaton-kernel.jsonl
+├── automaton-kernel.seed.jsonl
+├── automaton.llama3.2:latest.canvasl
+├── automaton-memory-spawner.ts
+├── automaton.metaverse.canvasl
+├── automaton.metverse.jsonl
+├── automaton.native.canvasl
+├── automaton.wordnet.canvasl
+├── automaton.zip
+├── backend.log
+├── backups
+├── benchmark-comparison-baseline-vs-ulp.json
+├── benchmark-results-baseline.json
+├── benchmark-results-baseline.jsonl
+├── benchmark-results-ulp.json
+├── benchmark-results-ulp.jsonl
+├── bootstrap-automaton.ts
+├── build-production.sh
+├── CLEANUP_TEST_ARTIFACTS.md
+├── CODEBASE_ANALYSIS.md
+├── CODE_EDITOR_INTEGRATION_COMPLETE.md
+├── command-router.ts
+├── complete-demo.ts
+├── DEDUPLICATION_PROVENANCE_EVALUATION.md
+├── demo-integration.ts
+├── deploy-k8s.sh
+├── DEPLOYMENT_CONFIGURATION.md
+├── DEPLOYMENT_GUIDE.md
+├── deploy-pm2.sh
+├── deploy-production-cloud.sh
+├── deploy-production.sh
+├── deploy.sh
+├── dist
+├── DNS_CONFIGURATION_GUIDE.md
+├── DNS_CONFIGURATION.md
+├── docker
+├── docker-compose.dev.yml
+├── docker-compose.online.yml
+├── docker-compose.production.yml
+├── docker-compose.test.yml
+├── docker-compose.yml
+├── Dockerfile.backend
+├── Dockerfile.backend.dev
+├── Dockerfile.ui
+├── DOCKER_SETUP_GUIDE.md
+├── docs
+├── DOMAIN_CONFIGURATION_GUIDE.md
+├── ecosystem.config.js
+├── ENVIRONMENT_SETUP_GUIDE.md
+├── evolutions
+├── evolution-variants
+├── examples
+├── export-r5rs-functions-to-jsonl.ts
+├── extracted-jsonl.jsonl
+├── extract.jsonl.ts
+├── extract.jsonl.ts~
+├── generate.metaverse.jsonl
+├── GENERATE_METAVERSE.md
+├── generate-variant-automaton-files.ts
+├── get_helm.sh
+├── GIT_CLEANUP_SUMMARY.md
+├── golden
+├── gpu-acceleration.ts
+├── GPU_INSTALLATION.md
+├── grok_files
+├── helm
+├── helm-v3.19.0-linux-amd64.tar.gz
+├── IDENTITY-EVOLUTION-0D-GUIDE.md
+├── integrate-learning-system.ts
+├── jest.config.js
+├── k8s
+├── K8S_ACCESS_GUIDE.md
+├── knowledge-base.jsonl
+├── knowledge-base-test.jsonl
+├── KNOWLEDGE_SYSTEMS_FIXES.md
+├── KNOWLEDGE_SYSTEMS_TEST_REPORT.md
+├── LEARNING_PATTERNS_SYSTEM.md
+├── linux-amd64
+├── logs
+├── main.ts
+├── main.ts~
+├── mcp.json
+├── MEMORY_LEAK_FIXES.md
+├── memory-leak-investigator.ts
+├── MEMORY_OPTIMIZATION_GUIDE.md
+├── meta-log
+├── meta-log-db
+├── MIGRATION_COMPLETE.md
+├── monitoring
+├── node_modules
+├── opencode-bridge.ts
+├── opencode-integration.cjs
+├── OPENCODE_INTEGRATION.md
+├── opencode-integration.ts
+├── opencode.jsonc
+├── OPENCODE_PLUGIN_INTEGRATION.md
+├── OPENCODE_USAGE.md
+├── OPENCOD_INTEGRATION_USAGE.md
+├── OPTIMIZED_SELF_INSTANTIATION.md
+├── package.json
+├── package-lock.json
+├── parsed.jsonl.ts
+├── parsed.jsonl.ts~
+├── playwright.config.ts
+├── playwright-report
+├── plugin
+├── PM2_README.md
+├── PRODUCTION_DEPLOYMENT_GUIDE.md
+├── PROVENANCE_DEDUPLICATION_ALL_AUTOMATONS.md
+├── PROVENANCE_DEDUPLICATION_IMPLEMENTATION.md
+├── r5rs-canvas-engine.scm
+├── r5rs-functions-trie.jsonl
+├── README.md
+├── README-R5RS-ENGINE.md
+├── RECOMMENDATIONS-IMPLEMENTED.md
+├── REFACTORING_COMPLETE.md
+├── SCALING-GUIDE.md
+├── SCALING-QUICK-START.md
+├── scripts
+├── SECURITY_IMPLEMENTATION.md
+├── SEED-REGENERATION-GUIDE.md
+├── self-modification-demo.ts
+├── server.log
+├── setup-ollama.sh
+├── setup-opencode-plugin.sh
+├── snapshot-all-evolutions.ts
+├── SNAPSHOT-ANALYSIS-TEST-RUN.md
+├── snapshot-automaton-memory.ts
+├── snapshot-automaton.ts
+├── speak-generate-templates
+├── src
+├── start-dev.sh
+├── start-prod.sh
+├── start-ui-dev.sh
+├── template-projector
+├── test-all-evolutions.ts
+├── TEST_ANALYSIS.md
+├── test-deployment.sh
+├── test-evolution-variants.ts
+├── TEST_FIXES_SUMMARY.md
+├── test-integration.ts
+├── test-knowledge-systems.ts
+├── TEST_REDUCTION_SUMMARY.md
+├── test-results
+├── TEST_RESULTS_ANALYSIS.md
+├── tests
+├── test-snapshot-analysis.ts
+├── TEST_STATUS.md
+├── test-variants
+├── tree.txt
+├── tsconfig.json
+├── ui
+├── ui.log
+├── ui-server-package.json
+├── ui-server-refactored.ts
+├── ui-server.ts
+├── UNIFIED_UI_ARCHITECTURE.md
+├── universallifeprotocol.com.csr
+├── universallifeprotocol.com.key
+├── validate-canvasl.ts
+├── verify.sh
+├── WEBLLM_INTEGRATION.md
+└── wiki
+
+28 directories, 151 files

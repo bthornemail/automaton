@@ -1,0 +1,3 @@
+{"id":"node-1","type":"text","currentState":"created","text":"hello"}
+{"id":"node-1","type":"text","currentState":null,"text":"bye"}
+{"id":"node-2","type":"text","currentState":"created","text":"hello2"}

@@ -1,0 +1,10 @@
+{
+  "name": "automaton-kernel-extraction",
+  "private": true,
+  "version": "0.0.0",
+  "type": "commonjs",
+  "scripts": {
+    "run": "./scripts/run-automaton.sh",
+    "golden-replay": "./scripts/golden-replay.sh"
+  }
+}
